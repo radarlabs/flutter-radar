@@ -119,8 +119,10 @@ RadarEvent eventOf(RadarTrackResult result, RadarEventType type) {
 /// Collects every event delivered to [Radar.onEvents], from any track.
 class DeliveredEvents {
   DeliveredEvents() {
-    Radar.onEvents((update) => _events.addAll(update.events));
-    addTearDown(Radar.offEvents);
+    final subscription = Radar.onEvents.listen(
+      (update) => _events.addAll(update.events),
+    );
+    addTearDown(subscription.cancel);
   }
 
   final _events = <RadarEvent>[];
@@ -150,13 +152,13 @@ class DeliveredEvents {
 /// sends on startTrip, can arrive first, so this skips other sources.
 Future<RadarLocationUpdate> nextMockedLocation(Future<void> Function() start) {
   final received = Completer<RadarLocationUpdate>();
-  Radar.onLocation((update) {
+  final subscription = Radar.onLocation.listen((update) {
     if (!received.isCompleted &&
         update.user.source == RadarLocationSource.mockLocation) {
       received.complete(update);
     }
   });
-  addTearDown(Radar.offLocation);
+  addTearDown(subscription.cancel);
   return start().then((_) => received.future.timeout(callbackTimeout));
 }
 

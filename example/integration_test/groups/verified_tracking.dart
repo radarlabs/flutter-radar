@@ -34,10 +34,10 @@ void verifiedTrackingTests(E2EContext e2e) {
       test('returns a token for the user and delivers onToken', () async {
         if (await skipWithoutLocationPermission()) return;
         final received = Completer<RadarTokenUpdate>();
-        Radar.onToken((update) {
+        final subscription = Radar.onToken.listen((update) {
           if (!received.isCompleted) received.complete(update);
         });
-        addTearDown(Radar.offToken);
+        addTearDown(subscription.cancel);
 
         final token = await Radar.trackVerified(
           reason: 'e2e',
