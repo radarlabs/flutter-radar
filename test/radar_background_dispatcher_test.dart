@@ -176,11 +176,25 @@ void main() {
       );
     });
 
-    test('rejects an unsupported event type', () async {
-      await expectLater(
-        handleRadarBackgroundMethodCall(_backgroundCall(method: 'unsupported')),
-        throwsA(isA<UnsupportedError>()),
+    test('delivers a log for an event that cannot be parsed', () async {
+      final received = <RadarUpdate>[];
+      Function? resolve(Object? _) =>
+          (RadarUpdate update) async => received.add(update);
+
+      await handleRadarBackgroundMethodCall(
+        _backgroundCall(method: 'unsupported'),
+        callbackResolver: resolve,
       );
+      await handleRadarBackgroundMethodCall(
+        _backgroundCall(payload: const <String, Object?>{}),
+        callbackResolver: resolve,
+      );
+
+      expect(received.map((update) => (update as RadarLogUpdate).message), [
+        startsWith('flutter_radar: dropped a "unsupported" event'),
+        'flutter_radar: dropped a "location" event that could not be parsed '
+            '(no values).',
+      ]);
     });
 
     test('rejects an unresolved callback handle', () async {

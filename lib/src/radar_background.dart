@@ -67,15 +67,10 @@ Future<void> handleRadarBackgroundMethodCall(
     );
   }
 
-  final update = RadarUpdate.fromMethodCall(
-    call.method,
-    rawPayload.cast<Object?, Object?>(),
-  );
-  if (update == null) {
-    throw UnsupportedError(
-      'Unsupported Radar background event: ${call.method}',
-    );
-  }
+  final payload = rawPayload.cast<Object?, Object?>();
+  final update =
+      RadarUpdate.fromMethodCall(call.method, payload) ??
+      RadarUpdate.droppedEventLog(call.method, payload);
 
   final resolver = callbackResolver ?? PluginUtilities.getCallbackFromHandle;
   final callback = resolver(CallbackHandle.fromRawHandle(rawCallbackHandle));

@@ -107,8 +107,11 @@ class Radar {
 
   static Future<void> _handleMethodCall(MethodCall call) async {
     final args = call.arguments;
-    final payload = args is List && args.length > 1 ? readMap(args[1]) : null;
-    final update = RadarUpdate.fromMethodCall(call.method, payload ?? const {});
+    final payload =
+        (args is List && args.length > 1 ? readMap(args[1]) : null) ?? const {};
+    final update =
+        RadarUpdate.fromMethodCall(call.method, payload) ??
+        RadarUpdate.droppedEventLog(call.method, payload);
     switch (update) {
       case RadarLocationUpdate():
         _onLocation?.call(update);
@@ -126,8 +129,6 @@ class Radar {
         _onIpChanged?.call(update);
       case RadarSharingChangedUpdate():
         _onSharingChanged?.call(update);
-      case null:
-        break;
     }
   }
 

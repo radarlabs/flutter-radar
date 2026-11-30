@@ -880,6 +880,55 @@ void main() {
       expect(sharing, isTrue);
     });
 
+    group('an event that cannot be parsed', () {
+      final logs = <String>[];
+
+      setUp(() {
+        logs.clear();
+        Radar.onLog((update) => logs.add(update.message));
+      });
+
+      test('is reported to onLog instead of its listener', () async {
+        RadarLocationUpdate? location;
+        Radar.onLocation((update) => location = update);
+
+        await send('location', {'location': locationMap, 'user': ''});
+
+        expect(location, isNull);
+        expect(logs, [
+          'flutter_radar: dropped a "location" event that could not be parsed '
+              '(location: Map, user: empty String).',
+        ]);
+      });
+
+      test('describes the payload without its values', () async {
+        await send('token', {});
+        await send('newEvent', {
+          'id': 'abc',
+          'count': 1,
+          'ratio': 0.5,
+          'ok': true,
+          'items': [],
+          'missing': null,
+        });
+
+        expect(logs, [
+          'flutter_radar: dropped a "token" event that could not be parsed '
+              '(no values).',
+          'flutter_radar: dropped a "newEvent" event that could not be parsed '
+              '(id: String, count: int, ratio: double, ok: bool, items: List, '
+              'missing: null).',
+        ]);
+        expect(logs.last, isNot(contains('abc')));
+      });
+
+      test('is dropped quietly without a log listener', () async {
+        Radar.offLog();
+
+        await expectLater(send('location', {}), completes);
+      });
+    });
+
     test('registering a second listener throws', () {
       Radar.onLog((_) {});
       expect(
