@@ -5,6 +5,7 @@
 - **Breaking:** Removes `RadarBackgroundEvent` and `RadarBackgroundEventType`; the background handler receives a `RadarUpdate`.
 - **Breaking:** Removes `Radar.startTrackingCustom()`. `Radar.startTracking()` takes a `RadarTrackingOptions`, such as `RadarTrackingOptions.responsive` or a preset adjusted with `copyWith()`.
 - Fixes `Radar.setNotificationOptions()` and `Radar.setForegroundServiceOptions()` never completing on iOS, and `Radar.logTermination()` never completing on Android. Platform-only methods now do nothing on the other platform.
+- Fixes `Radar.reverseGeocode()` throwing on Android when `layers` is passed.
 - Fixes `Radar.getTags()` always throwing.
 
 # 4.0.0-beta.4

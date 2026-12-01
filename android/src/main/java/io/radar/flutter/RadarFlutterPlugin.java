@@ -1329,8 +1329,8 @@ public class RadarFlutterPlugin implements FlutterPlugin, ActivityAware, Request
             }
         };
 
-        String[] layers = call.hasArgument("layers") && call.argument("layers") != null ? call.argument("layers")
-                : null;
+        ArrayList<String> layersList = call.argument("layers");
+        String[] layers = layersList != null ? layersList.toArray(new String[0]) : null;
         if (call.hasArgument("location") && call.argument("location") != null) {
             HashMap locationMap = (HashMap) call.argument("location");
             Location location = locationForMap(locationMap);

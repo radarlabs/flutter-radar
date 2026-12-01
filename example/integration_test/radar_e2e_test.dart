@@ -332,6 +332,23 @@ void main() {
         expect(await Radar.reverseGeocode(location: _nyc), isNotEmpty);
       });
 
+      test('reverseGeocode with a location and layers', () async {
+        expect(
+          await Radar.reverseGeocode(
+            location: _nyc,
+            layers: [
+              'address',
+              'postalCode',
+              'locality',
+              'county',
+              'state',
+              'country',
+            ],
+          ),
+          isNotEmpty,
+        );
+      });
+
       test('ipGeocode', () async {
         final result = await Radar.ipGeocode();
         expect(result.address.countryCode, isNotNull);
