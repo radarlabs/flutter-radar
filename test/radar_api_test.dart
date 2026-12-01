@@ -961,9 +961,123 @@ void main() {
       expect(messages, ['kept']);
     });
 
-    test('streams are equal across reads', () {
-      // StreamBuilder resubscribes when its stream isn't == the previous one.
-      expect(Radar.onLocation == Radar.onLocation, isTrue);
+    // One native update per stream, so every stream gets the same checks.
+    final streams =
+        <(String, Stream<Object?> Function(), String, Map<String, Object?>)>[
+          (
+            'onLocation',
+            () => Radar.onLocation,
+            'location',
+            {'location': locationMap, 'user': userMap},
+          ),
+          (
+            'onClientLocation',
+            () => Radar.onClientLocation,
+            'clientLocation',
+            {
+              'location': locationMap,
+              'stopped': false,
+              'source': 'FOREGROUND_LOCATION',
+            },
+          ),
+          (
+            'onError',
+            () => Radar.onError,
+            'error',
+            {'status': 'ERROR_NETWORK'},
+          ),
+          ('onLog', () => Radar.onLog, 'log', {'message': 'hello'}),
+          (
+            'onEvents',
+            () => Radar.onEvents,
+            'events',
+            {
+              'events': [eventMap],
+              'user': userMap,
+            },
+          ),
+          (
+            'onToken',
+            () => Radar.onToken,
+            'token',
+            {
+              'token': {'token': 'abc', 'passed': false},
+            },
+          ),
+          (
+            'onIpChanged',
+            () => Radar.onIpChanged,
+            'ipChanged',
+            <String, Object?>{},
+          ),
+          (
+            'onSharingChanged',
+            () => Radar.onSharingChanged,
+            'sharingChanged',
+            {'sharing': true},
+          ),
+        ];
+
+    for (final (name, stream, method, payload) in streams) {
+      group(name, () {
+        test('is equal across reads', () {
+          expect(stream() == stream(), isTrue);
+        });
+
+        test('delivers each update to every listener', () async {
+          var first = 0;
+          var second = 0;
+          listen(stream(), (_) => first++);
+          listen(stream(), (_) => second++);
+
+          await send(method, payload);
+
+          expect((first, second), (1, 1));
+        });
+
+        test(
+          'keeps delivering to the other listeners after one cancels',
+          () async {
+            var kept = 0;
+            var canceled = 0;
+            listen(stream(), (_) => kept++);
+            final subscription = stream().listen((_) => canceled++);
+
+            await send(method, payload);
+            await subscription.cancel();
+            await send(method, payload);
+
+            expect((kept, canceled), (2, 1));
+          },
+        );
+
+        test('accepts a new listener after every listener cancels', () async {
+          final subscription = stream().listen((_) {});
+          await subscription.cancel();
+
+          var received = 0;
+          listen(stream(), (_) => received++);
+          await send(method, payload);
+
+          expect(received, 1);
+        });
+      });
+    }
+
+    test('each update reaches only its own stream', () async {
+      final received = <String, int>{};
+      for (final (name, stream, _, _) in streams) {
+        listen(
+          stream(),
+          (_) => received.update(name, (n) => n + 1, ifAbsent: () => 1),
+        );
+      }
+
+      for (final (_, _, method, payload) in streams) {
+        await send(method, payload);
+      }
+
+      expect(received, {for (final (name, _, _, _) in streams) name: 1});
     });
   });
 }

@@ -110,6 +110,30 @@ void trackingTests(E2EContext e2e) {
         expect(update.location, isNotNull);
       });
 
+      test('delivers onLocation to every listener', () async {
+        final first = Completer<RadarLocationUpdate>();
+        final second = Completer<RadarLocationUpdate>();
+        final firstSubscription = Radar.onLocation.listen((update) {
+          if (!first.isCompleted) first.complete(update);
+        });
+        addTearDown(firstSubscription.cancel);
+        final secondSubscription = Radar.onLocation.listen((update) {
+          if (!second.isCompleted) second.complete(update);
+        });
+        addTearDown(secondSubscription.cancel);
+
+        await Radar.trackOnce(location: nyc);
+
+        final updates = await Future.wait([
+          first.future,
+          second.future,
+        ]).timeout(callbackTimeout);
+        expect(updates.map((update) => update.user.userId), [
+          e2e.runId,
+          e2e.runId,
+        ]);
+      });
+
       test('delivers onLog at debug level', () async {
         final received = Completer<RadarLogUpdate>();
         final subscription = Radar.onLog.listen((update) {
