@@ -23,10 +23,6 @@ const jfk = RadarLocation(latitude: 40.64189, longitude: -73.78779);
 
 const callbackTimeout = Duration(seconds: 15);
 
-const androidSearchPlacesWithoutChains =
-    'Known bug (FENCE-3261): the Android bridge throws NullPointerException '
-    'when searchPlaces is called without chains.';
-
 /// State shared by every group: the user the suite runs as, and the geofence
 /// fixtures, loaded once in the suite's setUpAll.
 class E2EContext {
