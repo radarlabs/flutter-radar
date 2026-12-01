@@ -53,6 +53,18 @@ case $platform in
     fi
     xcrun simctl privacy "$device" grant location-always "$bundle_id"
     xcrun simctl location "$device" set "$latitude,$longitude"
+    # Simulators never report a motion activity, so seed the last one the SDK
+    # stores, for the motion activity tests. The SDK sends it with each track,
+    # and the server returns it as user.activityType. Write it through the
+    # simulator's defaults, since editing the plist directly doesn't reach the
+    # app: the simulator's cfprefsd keeps serving its cached copy. Stop the app
+    # first so it doesn't overwrite the value. Android seeds it in the test.
+    xcrun simctl terminate "$device" "$bundle_id" >/dev/null 2>&1 || true
+    data_container=$(xcrun simctl get_app_container "$device" "$bundle_id" data)
+    xcrun simctl spawn "$device" defaults write \
+      "$data_container/Library/Preferences/$bundle_id" \
+      radar-lastMotionActivityData \
+      -dict type car confidence -int 2 timestamp -float "$(date +%s)"
     ;;
   android)
     adb_cmd=("$adb" -s "$device")
