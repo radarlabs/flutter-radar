@@ -6,6 +6,7 @@
 - **Breaking:** Removes `Radar.startTrackingCustom()`. `Radar.startTracking()` takes a `RadarTrackingOptions`, such as `RadarTrackingOptions.responsive` or a preset adjusted with `copyWith()`.
 - Fixes `Radar.setNotificationOptions()` and `Radar.setForegroundServiceOptions()` never completing on iOS, and `Radar.logTermination()` never completing on Android. Platform-only methods now do nothing on the other platform.
 - Fixes `Radar.reverseGeocode()` throwing on Android when `layers` is passed.
+- Fixes `Radar.searchPlaces()` throwing on Android when `chains` is omitted.
 - Fixes `Radar.getTags()` always throwing.
 - Fixes `Radar.searchGeofences()` crashing on iOS and failing on Android when `tags`, `metadata` or `includeGeometry` is omitted, and ignoring its other arguments on iOS when `near` is omitted.
 - Fixes `Radar.getDistance()` ignoring `modes` on Android, and the `truck` and `motorbike` modes being dropped by `Radar.getDistance()` and `Radar.mockTracking()`.

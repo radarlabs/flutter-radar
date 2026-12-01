@@ -1254,7 +1254,7 @@ public class RadarFlutterPlugin implements FlutterPlugin, ActivityAware, Request
         }
         int radius = call.hasArgument("radius") ? (int)call.argument("radius") : 1000;
         ArrayList<String> chainsList = call.argument("chains");
-        String[] chains = chainsList.toArray(new String[0]);
+        String[] chains = chainsList != null ? chainsList.toArray(new String[0]) : new String[0];
         Map<String, String> chainMetadata = call.argument("chainMetadata");
         ArrayList<String> categoriesList = call.argument("categories");
         String[] categories = categoriesList != null ? categoriesList.toArray(new String[0]) : new String[0];
