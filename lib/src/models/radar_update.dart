@@ -1,3 +1,5 @@
+import 'dart:developer' as developer;
+
 import 'package:meta/meta.dart';
 
 import 'parsing.dart';
@@ -64,6 +66,43 @@ sealed class RadarUpdate {
         'sharingChanged' => RadarSharingChangedUpdate.fromMap(payload),
         _ => null,
       };
+
+  /// Reports an event that [fromMethodCall] couldn't parse, so it isn't
+  /// dropped silently. Returns a [RadarLogUpdate] for the log listeners, and
+  /// logs the same message with `dart:developer`.
+  ///
+  /// The message lists each payload key with the type of its value, never the
+  /// value itself, since apps may forward logs off the device and payloads can
+  /// include the user's location. The full payload is attached only to the
+  /// `dart:developer` record, which is visible only to a debugger attached to
+  /// the app.
+  @internal
+  static RadarLogUpdate droppedEventLog(String method, ChannelMap payload) {
+    final shape =
+        payload.isEmpty
+            ? 'no values'
+            : [
+              for (final MapEntry(:key, :value) in payload.entries)
+                '$key: ${_describeType(value)}',
+            ].join(', ');
+    final message =
+        'flutter_radar: dropped a "$method" event that could not be parsed '
+        '($shape).';
+    developer.log(message, name: 'flutter_radar', level: 900, error: payload);
+    return RadarLogUpdate(message: message);
+  }
+
+  static String _describeType(Object? value) => switch (value) {
+    null => 'null',
+    bool() => 'bool',
+    int() => 'int',
+    double() => 'double',
+    String(isEmpty: true) => 'empty String',
+    String() => 'String',
+    Map() => 'Map',
+    List() => 'List',
+    _ => 'other',
+  };
 }
 
 /// The user's location was sent to the server. Delivered to
