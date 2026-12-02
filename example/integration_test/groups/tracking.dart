@@ -82,10 +82,10 @@ void trackingTests(E2EContext e2e) {
           'onClientLocation', () async {
         if (await skipWithoutLocationPermission()) return;
         final received = Completer<RadarClientLocationUpdate>();
-        Radar.onClientLocation((update) {
+        final subscription = Radar.onClientLocation.listen((update) {
           if (!received.isCompleted) received.complete(update);
         });
-        addTearDown(Radar.offClientLocation);
+        addTearDown(subscription.cancel);
 
         final result = await Radar.trackOnce();
         expect(result.user?.userId, e2e.runId);
@@ -98,10 +98,10 @@ void trackingTests(E2EContext e2e) {
 
       test('delivers onLocation', () async {
         final received = Completer<RadarLocationUpdate>();
-        Radar.onLocation((update) {
+        final subscription = Radar.onLocation.listen((update) {
           if (!received.isCompleted) received.complete(update);
         });
-        addTearDown(Radar.offLocation);
+        addTearDown(subscription.cancel);
 
         await Radar.trackOnce(location: nyc);
 
@@ -110,12 +110,36 @@ void trackingTests(E2EContext e2e) {
         expect(update.location, isNotNull);
       });
 
+      test('delivers onLocation to every listener', () async {
+        final first = Completer<RadarLocationUpdate>();
+        final second = Completer<RadarLocationUpdate>();
+        final firstSubscription = Radar.onLocation.listen((update) {
+          if (!first.isCompleted) first.complete(update);
+        });
+        addTearDown(firstSubscription.cancel);
+        final secondSubscription = Radar.onLocation.listen((update) {
+          if (!second.isCompleted) second.complete(update);
+        });
+        addTearDown(secondSubscription.cancel);
+
+        await Radar.trackOnce(location: nyc);
+
+        final updates = await Future.wait([
+          first.future,
+          second.future,
+        ]).timeout(callbackTimeout);
+        expect(updates.map((update) => update.user.userId), [
+          e2e.runId,
+          e2e.runId,
+        ]);
+      });
+
       test('delivers onLog at debug level', () async {
         final received = Completer<RadarLogUpdate>();
-        Radar.onLog((update) {
+        final subscription = Radar.onLog.listen((update) {
           if (!received.isCompleted) received.complete(update);
         });
-        addTearDown(Radar.offLog);
+        addTearDown(subscription.cancel);
 
         await Radar.trackOnce(location: nyc);
 
@@ -254,10 +278,10 @@ void trackingTests(E2EContext e2e) {
 
       test('onLocation delivers the activity type', () async {
         final received = Completer<RadarLocationUpdate>();
-        Radar.onLocation((update) {
+        final subscription = Radar.onLocation.listen((update) {
           if (!received.isCompleted) received.complete(update);
         });
-        addTearDown(Radar.offLocation);
+        addTearDown(subscription.cancel);
 
         await Radar.trackOnce(location: nyc);
 
