@@ -1,5 +1,3 @@
-import 'dart:io' show Platform;
-
 import 'package:flutter_radar/flutter_radar.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -36,38 +34,30 @@ void searchTests(E2EContext e2e) {
         );
       });
 
-      test(
-        'with categories',
-        skip: Platform.isAndroid ? androidSearchPlacesWithoutChains : null,
-        () async {
-          final result = await Radar.searchPlaces(
-            near: nyc,
-            radius: 1000,
-            categories: ['cafe'],
-            limit: 5,
-          );
-          expect(result.places, isNotEmpty);
-          expect(
-            result.places.map((p) => p.categories),
-            everyElement(contains('cafe')),
-          );
-        },
-      );
+      test('with categories', () async {
+        final result = await Radar.searchPlaces(
+          near: nyc,
+          radius: 1000,
+          categories: ['cafe'],
+          limit: 5,
+        );
+        expect(result.places, isNotEmpty);
+        expect(
+          result.places.map((p) => p.categories),
+          everyElement(contains('cafe')),
+        );
+      });
 
-      test(
-        'with groups',
-        skip: Platform.isAndroid ? androidSearchPlacesWithoutChains : null,
-        () async {
-          // There may be no places in the group nearby, so an empty list is
-          // fine.
-          await Radar.searchPlaces(
-            near: nyc,
-            radius: 1000,
-            groups: ['airport'],
-            limit: 5,
-          );
-        },
-      );
+      test('with groups', () async {
+        // There may be no places in the group nearby, so an empty list is
+        // fine.
+        await Radar.searchPlaces(
+          near: nyc,
+          radius: 1000,
+          groups: ['airport'],
+          limit: 5,
+        );
+      });
 
       test('without near', () async {
         if (await skipWithoutLocationPermission()) return;
