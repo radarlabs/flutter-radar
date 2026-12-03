@@ -1,10 +1,22 @@
-# Unreleased
+# 4.0.0
 
 - **Breaking:** Replaces the `Map`-based public API with typed models. Methods that make a request return typed results and throw a `RadarException` when the request fails, options and locations are typed classes, enum-like strings are Dart enums, and listeners and the background handler receive typed `RadarUpdate`s. See [MIGRATION.MD](MIGRATION.MD).
 - **Breaking:** Platform errors now throw a `PlatformException` instead of being printed or returned as `{'error': code}`. Methods without a return value return `Future<void>`.
 - **Breaking:** Removes `RadarBackgroundEvent` and `RadarBackgroundEventType`; the background handler receives a `RadarUpdate`.
 - **Breaking:** Replaces the `Radar.onX(callback)` and `Radar.offX()` listener pairs with broadcast streams of the same names, such as `Radar.onLocation.listen(...)`. Cancel the `StreamSubscription` to stop listening. Each stream accepts any number of listeners, and `RadarExistingCallbackException` is removed.
 - **Breaking:** Removes `Radar.startTrackingCustom()`. `Radar.startTracking()` takes a `RadarTrackingOptions`, such as `RadarTrackingOptions.responsive` or a preset adjusted with `copyWith()`.
+- **Breaking:** removes `Radar.validateAddress()`, which both native SDKs deprecated. Use `Radar.validateStreetAddress()` or `Radar.validateAddressLabel()`. See [MIGRATION.MD](MIGRATION.MD).
+- **Breaking (Android):** the Radar Android SDK `4.0.0` no longer declares `io.radar.sdk.RadarForegroundService`. Apps that use `RadarTrackingOptions.continuous`, set `foregroundServiceEnabled`, or enable the foreground service in remote tracking options must declare the service and the `FOREGROUND_SERVICE_LOCATION` permission in their own manifest. Without them, the SDK logs an error and tracks without a foreground service. See [MIGRATION.MD](MIGRATION.MD).
+- Updates the Radar iOS SDK from `3.38.0` to `4.0.0`.
+- Updates the Radar Android SDK from `3.36.1` to `5.0.0`.
+- Raises the minimum Android API level from `21` to `23`, which the Radar Android SDK `5.0.0` requires.
+- Adds `Radar.validateStreetAddress()` and `Radar.validateAddressLabel()`.
+- Adds `Radar.startRangingBeacons()` and `Radar.stopRangingBeacons()`.
+- Adds `Radar.setExpectedAddress()`, returned as `user.expectedAddress` on track responses.
+- Returns `format` on `trackVerified()`, `getVerifiedLocationToken()`, and `revealRisk()` responses, and `locationInsights` on `user` on iOS.
+- Adds the `user.entered_home`, `user.exited_home`, `user.entered_work`, `user.exited_work`, `user.started_traveling`, `user.stopped_traveling`, `user.started_commuting`, and `user.stopped_commuting` events on iOS.
+- Updates `Radar.autocomplete()` and `Radar.ipGeocode()` on Android for the APIs the Radar Android SDK `4.0.0` removed.
+- Returns a response without a `token` instead of an error when the Radar Android SDK cannot parse a verified location token.
 - Fixes `Radar.setNotificationOptions()` and `Radar.setForegroundServiceOptions()` never completing on iOS, and `Radar.logTermination()` never completing on Android. Platform-only methods now do nothing on the other platform.
 - Fixes `Radar.reverseGeocode()` throwing on Android when `layers` is passed.
 - Fixes `Radar.searchPlaces()` throwing on Android when `chains` is omitted.
@@ -14,21 +26,6 @@
 - Fixes `Radar.mockTracking()` never completing. It now completes once the simulation starts.
 - Fixes `Radar.getTripOptions()` failing on Android when there are no trip options.
 - Fixes `Radar.getLocation()` ignoring the `none` accuracy on Android and using the SDK default instead.
-
-# 4.0.0-beta.4
-
-- Updates the Radar iOS SDK from `3.38.0` to `4.0.0`.
-- Updates the Radar Android SDK from `3.36.1` to `5.0.0`.
-- Raises the minimum Android API level from `21` to `23`, which the Radar Android SDK `5.0.0` requires.
-- Adds `Radar.validateStreetAddress()` and `Radar.validateAddressLabel()`.
-- **Breaking:** removes `Radar.validateAddress()`, which both native SDKs deprecated. Use `Radar.validateStreetAddress()` or `Radar.validateAddressLabel()`. See [MIGRATION.MD](MIGRATION.MD).
-- Adds `Radar.startRangingBeacons()` and `Radar.stopRangingBeacons()`.
-- Adds `Radar.setExpectedAddress()`, returned as `user.expectedAddress` on track responses.
-- Returns `format` on `trackVerified()`, `getVerifiedLocationToken()`, and `revealRisk()` responses, and `locationInsights` on `user` on iOS.
-- Adds the `user.entered_home`, `user.exited_home`, `user.entered_work`, `user.exited_work`, `user.started_traveling`, `user.stopped_traveling`, `user.started_commuting`, and `user.stopped_commuting` events on iOS.
-- Updates `Radar.autocomplete()` and `Radar.ipGeocode()` on Android for the APIs the Radar Android SDK `4.0.0` removed.
-- Returns a response without a `token` instead of an error when the Radar Android SDK cannot parse a verified location token.
-- **Breaking (Android):** the Radar Android SDK `4.0.0` no longer declares `io.radar.sdk.RadarForegroundService`. Apps that use `Radar.startTracking('continuous')`, set `foregroundServiceEnabled`, or enable the foreground service in remote tracking options must declare the service and the `FOREGROUND_SERVICE_LOCATION` permission in their own manifest. Without them, the SDK logs an error and tracks without a foreground service. See [MIGRATION.MD](MIGRATION.MD).
 
 # 4.0.0-beta.3
 
