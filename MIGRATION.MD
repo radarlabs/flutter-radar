@@ -93,23 +93,14 @@ await subscription.cancel();
 
 **Background handler.** `RadarBackgroundEvent` and `RadarBackgroundEventType` are removed. The handler receives the same sealed `RadarUpdate` as the listeners, so it can `switch` over every update type. See the README.
 
-## 4.0.0-beta.3 to 4.0.0-beta.4
+## Native SDK updates (4.0.0)
 
-`Radar.validateAddress()` has been removed, because both native SDKs deprecated it. Call `Radar.validateStreetAddress()` when you have a street and number, or `Radar.validateAddressLabel()` when you have a single-line address. Every argument except `unit` is required. Both return the same response as before.
+4.0.0 updates the Radar iOS SDK to `4.0.0` and the Radar Android SDK to `5.0.0`.
 
-```dart
-// 4.0.0-beta.4
-var resp = await Radar.validateStreetAddress(
-    street: 'BROADWAY',
-    number: '841',
-    city: 'NEW YORK',
-    stateCode: 'NY',
-    postalCode: '10003',
-    countryCode: 'US');
-```
+`Radar.validateAddress()` has been removed, because both native SDKs deprecated it. Call `Radar.validateStreetAddress()` when you have a street and number, or `Radar.validateAddressLabel()` when you have a single-line address. Every argument except `unit` is required. Both return a `RadarValidateAddressResult`.
 
 ```dart
-// 4.0.0-beta.3
+// Before
 var resp = await Radar.validateAddress({
     'street': 'BROADWAY',
     'number': '841',
@@ -119,9 +110,20 @@ var resp = await Radar.validateAddress({
     'countryCode': 'US'});
 ```
 
-The Radar Android SDK moves to `5.0.0`, which brings these changes from its `4.0.0` release:
+```dart
+// After
+final result = await Radar.validateStreetAddress(
+    street: 'BROADWAY',
+    number: '841',
+    city: 'NEW YORK',
+    stateCode: 'NY',
+    postalCode: '10003',
+    countryCode: 'US');
+```
 
-- The SDK no longer declares `RadarForegroundService` in its manifest, so apps that only use geofencing don't ship a location foreground service. If you call `Radar.startTracking('continuous')`, set `foregroundServiceEnabled: true` in `Radar.startTrackingCustom()`, or enable the foreground service in remote tracking options, declare the service and the `FOREGROUND_SERVICE_LOCATION` permission in `android/app/src/main/AndroidManifest.xml`. If the service is not declared, the SDK logs an error and tracks without a foreground service, and Android may throttle background location.
+The Radar Android SDK `5.0.0` brings these changes from its `4.0.0` release:
+
+- The SDK no longer declares `RadarForegroundService` in its manifest, so apps that only use geofencing don't ship a location foreground service. If you track with `RadarTrackingOptions.continuous`, set `foregroundServiceEnabled: true` in your `RadarTrackingOptions`, or enable the foreground service in remote tracking options, declare the service and the `FOREGROUND_SERVICE_LOCATION` permission in `android/app/src/main/AndroidManifest.xml`. If the service is not declared, the SDK logs an error and tracks without a foreground service, and Android may throttle background location.
 
 ```xml
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
