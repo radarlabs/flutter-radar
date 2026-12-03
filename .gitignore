@@ -11,7 +11,9 @@ build/
 
 .atom/
 .idea/
-.vscode/
+**/.vscode/*
+# Shared launch config: runs the e2e tests from VS Code with .env.e2e.
+!/.vscode/launch.json
 
 Podfile.lock
 Pods/
