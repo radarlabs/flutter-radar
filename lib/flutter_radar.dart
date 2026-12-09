@@ -718,18 +718,29 @@ class Radar {
   /// in the dashboard and reports. You must configure SSL pinning before calling
   /// this method. See the [fraud docs](https://radar.com/documentation/fraud).
   ///
+  /// [verificationLevel] is the level of check to run, and defaults to
+  /// [RadarVerificationLevel.precise], which always uses the device location.
+  /// [RadarVerificationLevel.ip] uses the device location when the app already
+  /// has location permission, and otherwise runs an IP-only check, with no
+  /// location request and no permission prompt; an IP-only check ignores
+  /// [beacons] and [desiredAccuracy], and its
+  /// [RadarVerifiedLocationToken.user] may be null. The returned token's
+  /// [RadarVerifiedLocationToken.verificationLevel] tells you which check ran.
+  ///
   /// Throws a [RadarException] if the request fails.
   static Future<RadarVerifiedLocationToken> trackVerified({
     bool? beacons,
     RadarTrackingOptionsDesiredAccuracy? desiredAccuracy,
     String? reason,
     String? transactionId,
+    RadarVerificationLevel? verificationLevel,
   }) {
     return _request('trackVerified', {
       'beacons': beacons ?? false,
       'desiredAccuracy': desiredAccuracy?.wireValue,
       'reason': reason,
       'transactionId': transactionId,
+      'verificationLevel': verificationLevel?.wireValue,
     }, _token);
   }
 
@@ -1042,7 +1053,13 @@ class RadarInitializeOptions {
   /// Whether [Radar.trackVerified] retries against a secondary verified host
   /// when the primary host returns a non-Radar response.
   ///
-  /// Omit to use the SDK default of true.
+  /// Ignored: the native SDKs removed this option, and always retry against
+  /// the secondary verified host, `api-verified.radar.com`. Allow that host if
+  /// your app limits which hosts it can reach.
+  @Deprecated(
+    'Ignored since iOS SDK 4.1.0 and Android SDK 5.1.0, which always retry '
+    'against the secondary verified host. Remove it.',
+  )
   final bool? trackVerifiedAutoFailover;
 
   /// Request timeout for standard API calls. Clamped natively to 1...300
@@ -1069,6 +1086,10 @@ class RadarInitializeOptions {
   const RadarInitializeOptions({
     this.fraud,
     this.silentPush,
+    @Deprecated(
+      'Ignored since iOS SDK 4.1.0 and Android SDK 5.1.0, which always retry '
+      'against the secondary verified host. Remove it.',
+    )
     this.trackVerifiedAutoFailover,
     this.networkTimeout,
     this.ipChangeDebounceInterval,
@@ -1077,11 +1098,12 @@ class RadarInitializeOptions {
   });
 
   /// Converts this to the map the native SDK reads.
+  ///
+  /// `trackVerifiedAutoFailover` is left out: neither native SDK reads it
+  /// anymore.
   Map<String, dynamic> toMap() => {
     if (fraud != null) 'fraud': fraud,
     if (silentPush != null) 'silentPush': silentPush,
-    if (trackVerifiedAutoFailover != null)
-      'trackVerifiedAutoFailover': trackVerifiedAutoFailover,
     if (networkTimeout != null)
       'networkTimeout': networkTimeout!.inMilliseconds / 1000.0,
     if (ipChangeDebounceInterval != null)

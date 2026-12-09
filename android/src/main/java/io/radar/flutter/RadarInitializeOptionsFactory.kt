@@ -27,9 +27,8 @@ object RadarInitializeOptionsFactory {
 
         (options?.get("fraud") as? Boolean)?.let { builder.fraud(it) }
         (options?.get("silentPush") as? Boolean)?.let { builder.silentPush(it) }
-        (options?.get("trackVerifiedAutoFailover") as? Boolean)?.let {
-            builder.trackVerifiedAutoFailover(it)
-        }
+        // `trackVerifiedAutoFailover` is gone from RadarInitializeOptions in
+        // Android SDK 5.1.0, which always fails over, so the key is ignored.
         (options?.get("networkTimeout") as? Number)?.let {
             builder.networkTimeout(it.toDouble().seconds)
         }

@@ -158,6 +158,13 @@ void main() {
         Radar.searchPlaces(radius: 100),
         throwsStatus(RadarStatus.errorNetwork),
       );
+
+      // Added in iOS SDK 4.1.0 and Android SDK 5.1.0.
+      response = {'status': 'ERROR_UNSUPPORTED_SDK_VERSION'};
+      await expectLater(
+        Radar.trackVerified(),
+        throwsStatus(RadarStatus.errorUnsupportedSdkVersion),
+      );
     });
 
     test('an unrecognized or missing status throws errorUnknown', () async {
@@ -605,7 +612,40 @@ void main() {
       expect(token.token, 'abc.def');
       expect(token.passed, isTrue);
       expect(token.user?.userId, 'user-1');
+      // The default when the bridge sends no level.
+      expect(token.verificationLevel, RadarVerificationLevel.precise);
+      expect(token.requiredVerificationLevel, isNull);
     });
+
+    test(
+      'trackVerified sends a verification level and parses the levels',
+      () async {
+        response = {
+          'status': 'SUCCESS',
+          'token': {
+            'token': 'abc.def',
+            'passed': false,
+            'verificationLevel': 'ip',
+            'requiredVerificationLevel': 'precise',
+          },
+        };
+
+        final token = await Radar.trackVerified(
+          verificationLevel: RadarVerificationLevel.ip,
+          transactionId: 't1',
+        );
+
+        expect(lastCall().arguments, {
+          'beacons': false,
+          'transactionId': 't1',
+          'verificationLevel': 'ip',
+        });
+        // An IP-only check can come back without a user.
+        expect(token.user, isNull);
+        expect(token.verificationLevel, RadarVerificationLevel.ip);
+        expect(token.requiredVerificationLevel, RadarVerificationLevel.precise);
+      },
+    );
 
     test(
       'validateStreetAddress sends the street fields, without a null unit',

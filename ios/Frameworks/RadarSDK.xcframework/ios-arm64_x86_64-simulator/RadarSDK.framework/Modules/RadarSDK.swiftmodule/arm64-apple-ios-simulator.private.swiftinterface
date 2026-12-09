@@ -228,6 +228,12 @@ extension RadarSDK.RadarLogType : Swift.Codable {
   @objc final public let failureReasons: [Swift.String]?
   @objc final public let _id: Swift.String?
   @objc final public let fullDict: [Swift.AnyHashable : Any]?
+  @objc final public var verificationLevel: RadarSDK.RadarVerificationLevel {
+    get
+  }
+  @objc final public var requiredVerificationLevel: RadarSDK.RadarVerificationLevel {
+    get
+  }
   @objc final public func dictionaryValue() -> [Swift.AnyHashable : Any]
   @objc deinit
 }
@@ -291,7 +297,6 @@ public struct RadarSyncedBeaconSnapshot {
   @objc public var autoLogNotificationConversions: Swift.Bool
   @objc public var autoHandleNotificationDeepLinks: Swift.Bool
   @objc public var silentPush: Swift.Bool
-  @objc public var trackVerifiedAutoFailover: Swift.Bool
   @objc public var networkTimeoutInterval: Foundation.TimeInterval
   @objc public var ipChangeDebounceInterval: Foundation.TimeInterval
   @objc override dynamic public init()
@@ -419,6 +424,8 @@ public struct RadarSyncedBeaconSnapshot {
   @objc func setStarted(_ started: Swift.Bool)
   @objc func startedInterval() -> Swift.Int32
   @objc func setStartedInterval(_ interval: Swift.Int32)
+  @objc func startedContinuousUpdates() -> Swift.Bool
+  @objc func setStartedContinuousUpdates(_ continuousUpdates: Swift.Bool)
   @objc func sending() -> Swift.Bool
   @objc func setSending(_ sending: Swift.Bool)
   #if compiler(>=5.3) && $NonescapableTypes
@@ -469,6 +476,27 @@ extension RadarSDK.Radar {
   public var rawValue: Swift.Int {
     get
   }
+}
+@objc(RadarVerificationLevel) public enum RadarVerificationLevel : Swift.Int {
+  case unknown = 0
+  case ip = 1
+  case precise = 2
+  #if compiler(>=5.3) && $NonescapableTypes
+  public init?(rawValue: Swift.Int)
+  #endif
+  public typealias RawValue = Swift.Int
+  public var rawValue: Swift.Int {
+    get
+  }
+}
+@_inheritsConvenienceInitializers @objc(RadarTrackVerifiedOptions) @objcMembers public class RadarTrackVerifiedOptions : ObjectiveC.NSObject {
+  @objc public var beacons: Swift.Bool
+  @objc public var desiredAccuracy: RadarSDK.RadarTrackingOptionsDesiredAccuracy
+  @objc public var reason: Swift.String?
+  @objc public var transactionId: Swift.String?
+  @objc public var verificationLevel: RadarSDK.RadarVerificationLevel
+  @objc override dynamic public init()
+  @objc deinit
 }
 @_inheritsConvenienceInitializers @_hasMissingDesignatedInitializers @objc(RadarRouteDistance) @objcMembers final public class RadarRouteDistance : ObjectiveC.NSObject {
   @objc final public var value: Swift.Double {
@@ -978,6 +1006,9 @@ extension RadarSDK.RadarInAppMessageDelegate : Swift.Sendable {}
 extension RadarSDK.RadarIndoorsActor : _Concurrency.GlobalActor {}
 extension RadarSDK.RadarDelegateActor : _Concurrency.GlobalActor {}
 extension RadarSDK.RadarDelegateHolder : Swift.Sendable {}
+extension RadarSDK.RadarVerificationLevel : Swift.Equatable {}
+extension RadarSDK.RadarVerificationLevel : Swift.Hashable {}
+extension RadarSDK.RadarVerificationLevel : Swift.RawRepresentable {}
 extension RadarSDK.RadarResponseFormat : Swift.Equatable {}
 extension RadarSDK.RadarResponseFormat : Swift.Hashable {}
 extension RadarSDK.RadarResponseFormat : Swift.RawRepresentable {}

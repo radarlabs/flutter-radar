@@ -52,6 +52,20 @@ void main() {
       expect(token.events.single.type, RadarEventType.userFailedFraud);
       expect(token.events.single.verification, RadarEventVerification.unverify);
       expect(token.raw['meta'], {'code': 200});
+      // The bridges leave the levels out of a precise check that needs no
+      // step-up.
+      expect(token.verificationLevel, RadarVerificationLevel.precise);
+      expect(token.requiredVerificationLevel, isNull);
+    });
+
+    test('parses the verification levels the bridges add', () {
+      final token = RadarVerifiedLocationToken.fromMap({
+        ...tokenMap,
+        'verificationLevel': 'ip',
+        'requiredVerificationLevel': 'precise',
+      });
+      expect(token.verificationLevel, RadarVerificationLevel.ip);
+      expect(token.requiredVerificationLevel, RadarVerificationLevel.precise);
     });
 
     test('parses reduced JWE and ID responses', () {
@@ -87,6 +101,8 @@ void main() {
         'expiresIn': 'soon',
         'passed': 'maybe',
         'failureReasons': 'many',
+        'verificationLevel': 3,
+        'requiredVerificationLevel': 'sometimes',
       });
       expect(token.id, isNull);
       expect(token.token, isNull);
@@ -97,6 +113,8 @@ void main() {
       expect(token.expiresIn, isNull);
       expect(token.passed, isFalse);
       expect(token.failureReasons, isEmpty);
+      expect(token.verificationLevel, RadarVerificationLevel.precise);
+      expect(token.requiredVerificationLevel, isNull);
     });
 
     test('is parsed from token updates', () {

@@ -18,7 +18,6 @@ void initializeTests(E2EContext e2e) {
           options: const RadarInitializeOptions(
             fraud: false,
             silentPush: false,
-            trackVerifiedAutoFailover: true,
             networkTimeout: Duration(seconds: 10),
             ipChangeDebounceInterval: Duration(seconds: 10),
             autoLogNotificationConversions: false,

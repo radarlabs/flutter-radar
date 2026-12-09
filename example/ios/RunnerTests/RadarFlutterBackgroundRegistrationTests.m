@@ -399,8 +399,10 @@
     [self.plugin didUpdateToken:token];
 
     XCTAssertEqualObjects(self.coordinator.routedMethod, @"token");
+    // The bridge adds the token's verificationLevel, which defaults to
+    // precise, and leaves out an unknown requiredVerificationLevel.
     XCTAssertEqualObjects(
         self.coordinator.routedPayload,
-        (@{@"token": token.testDictionary}));
+        (@{@"token": @{@"token": @"signed-token", @"verificationLevel": @"precise"}}));
 }
 @end

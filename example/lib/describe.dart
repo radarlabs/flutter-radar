@@ -91,6 +91,8 @@ Object? describe(Object? value) => switch (value) {
     'passed': value.passed,
     'expiresIn': value.expiresIn,
     'failureReasons': value.failureReasons,
+    'verificationLevel': describe(value.verificationLevel),
+    'requiredVerificationLevel': describe(value.requiredVerificationLevel),
     'user': describe(value.user),
   },
   RadarRevealRiskToken() => {

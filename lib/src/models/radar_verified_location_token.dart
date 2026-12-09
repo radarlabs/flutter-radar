@@ -5,13 +5,43 @@ import 'radar_event.dart';
 import 'radar_reveal_risk_token.dart';
 import 'radar_user.dart';
 
+/// The level of a verified location check, used by [Radar.trackVerified] and
+/// returned on [RadarVerifiedLocationToken.verificationLevel].
+enum RadarVerificationLevel implements RadarWireEnum {
+  /// A check that uses device, network, and IP signals, but not the device
+  /// location.
+  ip('ip'),
+
+  /// A check that uses the device location.
+  precise('precise');
+
+  const RadarVerificationLevel(this.wireValue);
+
+  @override
+  @internal
+  final String wireValue;
+
+  /// Parses a level. A missing or unrecognized value becomes [precise], the
+  /// default in both native SDKs.
+  @internal
+  static RadarVerificationLevel fromWire(Object? value) =>
+      readEnum(values, value, precise);
+
+  /// Parses a level, returning null for a missing or unrecognized value.
+  @internal
+  static RadarVerificationLevel? fromWireOrNull(Object? value) =>
+      readEnumOrNull(values, value);
+}
+
 /// A verified location token, from [Radar.trackVerified] or
 /// [Radar.getVerifiedLocationToken]. See the
 /// [fraud docs](https://radar.com/documentation/fraud).
 ///
 /// Both native SDKs send the API's response as-is, so the nested [user] and
 /// [events] are in the API's format rather than the native SDKs' serialized
-/// format.
+/// format. The bridges add [verificationLevel] and [requiredVerificationLevel]
+/// from the native token, which fills in the requested level when the response
+/// leaves it out.
 final class RadarVerifiedLocationToken {
   const RadarVerifiedLocationToken({
     this.token,
@@ -23,6 +53,8 @@ final class RadarVerifiedLocationToken {
     this.expiresIn,
     this.passed = false,
     this.failureReasons = const [],
+    this.verificationLevel = RadarVerificationLevel.precise,
+    this.requiredVerificationLevel,
     this.raw = const {},
   });
 
@@ -57,6 +89,19 @@ final class RadarVerifiedLocationToken {
   /// The reasons any jurisdiction or fraud detection checks failed.
   final List<String> failureReasons;
 
+  /// The level of the check that ran. When the response doesn't name a level,
+  /// the native SDKs report the level that was requested, so this is
+  /// [RadarVerificationLevel.precise] unless [Radar.trackVerified] asked for
+  /// [RadarVerificationLevel.ip].
+  final RadarVerificationLevel verificationLevel;
+
+  /// The level the app must run next, or null when no step-up is required.
+  /// [RadarVerificationLevel.precise] means the app must run a precise check.
+  ///
+  /// Use this rather than [passed] to decide on a step-up, and verify the
+  /// result on your backend.
+  final RadarVerificationLevel? requiredVerificationLevel;
+
   /// The full API response the token was parsed from.
   final Map<String, Object?> raw;
 
@@ -72,6 +117,12 @@ final class RadarVerifiedLocationToken {
         expiresIn: readSeconds(map['expiresIn']),
         passed: readBool(map['passed']) ?? false,
         failureReasons: readStringList(map['failureReasons']),
+        verificationLevel: RadarVerificationLevel.fromWire(
+          map['verificationLevel'],
+        ),
+        requiredVerificationLevel: RadarVerificationLevel.fromWireOrNull(
+          map['requiredVerificationLevel'],
+        ),
         raw: readJson(map) ?? const {},
       );
 }

@@ -141,7 +141,6 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         settings.resolvedPublishableKey,
         options: RadarInitializeOptions(
           fraud: true,
-          trackVerifiedAutoFailover: true,
           networkTimeout: const Duration(seconds: 20),
           ipChangeDebounceInterval: const Duration(seconds: 5),
         ),
@@ -512,6 +511,28 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
         ApiAction(
           'trackVerified() -> token.format',
           () async => (await Radar.trackVerified()).format,
+        ),
+        ApiAction(
+          'trackVerified(verificationLevel: ip)',
+          () => Radar.trackVerified(
+            verificationLevel: RadarVerificationLevel.ip,
+            reason: 'qa',
+          ),
+        ),
+        ApiAction(
+          'trackVerified() -> token.verificationLevel',
+          () async =>
+              (await Radar.trackVerified(
+                verificationLevel: RadarVerificationLevel.ip,
+              )).verificationLevel,
+        ),
+        ApiAction(
+          'trackVerified() -> token.requiredVerificationLevel',
+          () async =>
+              (await Radar.trackVerified(
+                verificationLevel: RadarVerificationLevel.ip,
+              )).requiredVerificationLevel ??
+              'none',
         ),
         ApiAction('startRangingBeacons()', () async {
           await Radar.startRangingBeacons();

@@ -1,3 +1,12 @@
+# 4.1.0
+
+- Adds `verificationLevel` to `Radar.trackVerified()`. With `verificationLevel` set to `RadarVerificationLevel.ip`, the SDK uses the device location when the app has location permission, and runs an IP-only check without a permission prompt when it does not. See the [docs](https://docs.radar.com/geofencing/fraud).
+- Adds `verificationLevel` and `requiredVerificationLevel` to `RadarVerifiedLocationToken`. `verificationLevel` tells you which check ran, and `requiredVerificationLevel` tells you when to run a precise check next.
+- Deprecates `trackVerifiedAutoFailover` in `RadarInitializeOptions`, which no longer has an effect. `Radar.trackVerified()` now always retries against a backup host when the primary host doesn't return a response from Radar.
+- Updates `Radar.startTrackingVerified()` to stop tracking and report `RadarStatus.errorBadRequest` when the project returns ID-only responses. Use JWS or JWE responses for verified tracking.
+- Adds `RadarStatus.errorUnsupportedSdkVersion`, returned when Radar no longer supports the SDK version that made the request.
+- Updates Radar Android SDK to version `5.1.0` and Radar iOS SDK to version `4.1.0`.
+
 # 4.0.0
 
 - **Breaking:** Replaces the `Map`-based public API with typed models. Methods that make a request return typed results and throw a `RadarException` when the request fails, options and locations are typed classes, enum-like strings are Dart enums, and listeners and the background handler receive typed `RadarUpdate`s. See [MIGRATION.MD](MIGRATION.MD).

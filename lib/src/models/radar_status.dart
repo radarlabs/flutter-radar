@@ -47,6 +47,11 @@ enum RadarStatus implements RadarWireEnum {
   /// Internal server error.
   errorServer('ERROR_SERVER'),
 
+  /// Radar no longer supports the native SDK version that made the request,
+  /// or the SDK version doesn't support the project's response format.
+  /// Update the plugin.
+  errorUnsupportedSdkVersion('ERROR_UNSUPPORTED_SDK_VERSION'),
+
   /// Unknown error, or a status this version of the plugin doesn't recognize.
   errorUnknown('ERROR_UNKNOWN');
 
