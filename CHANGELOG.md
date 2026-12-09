@@ -1,12 +1,11 @@
 # 4.1.0
 
-- Updates the Radar iOS SDK from `4.0.0` to `4.1.0`.
-- Updates the Radar Android SDK from `5.0.0` to `5.1.0`.
-- **Breaking:** `RadarInitializeOptions.trackVerifiedAutoFailover` is deprecated and ignored. Both native SDKs removed the option, and `Radar.trackVerified()` now always retries against the secondary verified host, `api-verified.radar.com`. Allow that host if your app limits which hosts it can reach.
-- Adds `verificationLevel` to `Radar.trackVerified()`. `RadarVerificationLevel.ip` uses the device location when the app already has location permission, and otherwise runs an IP-only check, with no location request and no permission prompt.
+- Adds `verificationLevel` to `Radar.trackVerified()`. With `verificationLevel` set to `RadarVerificationLevel.ip`, the SDK uses the device location when the app has location permission, and runs an IP-only check without a permission prompt when it does not. See the [docs](https://docs.radar.com/geofencing/fraud).
 - Adds `verificationLevel` and `requiredVerificationLevel` to `RadarVerifiedLocationToken`. `verificationLevel` tells you which check ran, and `requiredVerificationLevel` tells you when to run a precise check next.
-- Adds `RadarStatus.errorUnsupportedSdkVersion`, returned when Radar no longer supports the native SDK version that made the request, or when the SDK does not support the project's response format.
-- `Radar.startTrackingVerified()` now supports JWS and JWE responses only. A project that returns ID responses stops verified tracking and reports `RadarStatus.errorBadRequest`.
+- Deprecates `trackVerifiedAutoFailover` in `RadarInitializeOptions`, which no longer has an effect. `Radar.trackVerified()` now always retries against a backup host when the primary host doesn't return a response from Radar.
+- Updates `Radar.startTrackingVerified()` to stop tracking and report `RadarStatus.errorBadRequest` when the project returns ID-only responses. Use JWS or JWE responses for verified tracking.
+- Adds `RadarStatus.errorUnsupportedSdkVersion`, returned when Radar no longer supports the SDK version that made the request.
+- Updates Radar Android SDK to version `5.1.0` and Radar iOS SDK to version `4.1.0`.
 
 # 4.0.0
 
