@@ -25,6 +25,10 @@
 - (CLLocation *)nearLocationFromValue:(id)value;
 - (BOOL)booleanFromValue:(id)value defaultValue:(BOOL)defaultValue;
 - (NSString *)stringFromValue:(id)value;
+- (RadarVerificationLevel)verificationLevelFromValue:(id)value;
+- (NSString *)stringForVerificationLevel:(RadarVerificationLevel)level;
+- (NSDictionary *)dictionaryForVerifiedLocationToken:(RadarVerifiedLocationToken *)token;
+- (RadarTrackVerifiedCompletionHandler)trackVerifiedCompletionHandler:(FlutterResult)result;
 
 @property (strong, nonatomic) FlutterMethodChannel *channel;
 @property (strong, nonatomic) FlutterMethodChannel *backgroundChannel;
@@ -331,13 +335,14 @@ RadarFlutterSharedEventCoordinator(void) {
 
     NSString *publishableKey = argsDict[@"publishableKey"];
     [[NSUserDefaults standardUserDefaults] setObject:@"Flutter" forKey:@"radar-xPlatformSDKType"];
-    [[NSUserDefaults standardUserDefaults] setObject:@"4.0.0" forKey:@"radar-xPlatformSDKVersion"];
+    [[NSUserDefaults standardUserDefaults] setObject:@"4.1.0" forKey:@"radar-xPlatformSDKVersion"];
 
     NSDictionary *optionsDict = argsDict[@"options"];
     if (optionsDict) {
         NSMutableDictionary *nativeDict = [NSMutableDictionary dictionary];
+        // `trackVerifiedAutoFailover` is left out: RadarInitializeOptions
+        // dropped it in iOS SDK 4.1.0, which always fails over.
         for (NSString *key in @[@"silentPush",
-                                @"trackVerifiedAutoFailover",
                                 @"autoLogNotificationConversions",
                                 @"autoHandleNotificationDeepLinks",
                                 @"ipChangeDebounceInterval"]) {
@@ -1322,32 +1327,74 @@ RadarFlutterSharedEventCoordinator(void) {
         }
     }
 
-    NSString *reason = argsDict[@"reason"];
-    NSString *transactionId = argsDict[@"transactionId"];
+    RadarTrackVerifiedOptions *options = [[RadarTrackVerifiedOptions alloc] init];
+    options.beacons = beacons;
+    options.desiredAccuracy = desiredAccuracy;
+    options.reason = [self stringFromValue:argsDict[@"reason"]];
+    options.transactionId = [self stringFromValue:argsDict[@"transactionId"]];
+    options.verificationLevel = [self verificationLevelFromValue:argsDict[@"verificationLevel"]];
 
-    RadarTrackVerifiedCompletionHandler completionHandler = ^(RadarStatus status, RadarVerifiedLocationToken* token) {
+    [Radar trackVerifiedWithOptions:options completionHandler:[self trackVerifiedCompletionHandler:result]];
+}
+
+// A missing or unrecognized level runs a precise check, the SDK default.
+- (RadarVerificationLevel)verificationLevelFromValue:(id)value {
+    NSString *levelStr = [[self stringFromValue:value] lowercaseString];
+    if ([levelStr isEqualToString:@"ip"]) {
+        return RadarVerificationLevelIp;
+    }
+
+    return RadarVerificationLevelPrecise;
+}
+
+- (NSString *)stringForVerificationLevel:(RadarVerificationLevel)level {
+    switch (level) {
+        case RadarVerificationLevelIp:
+            return @"ip";
+        case RadarVerificationLevelPrecise:
+            return @"precise";
+        default:
+            // RadarVerificationLevelUnknown, which means "no level" for
+            // requiredVerificationLevel.
+            return nil;
+    }
+}
+
+// The response dictionary only carries the levels when the server sends them,
+// so take them from the token, which falls back to the requested level.
+- (NSDictionary *)dictionaryForVerifiedLocationToken:(RadarVerifiedLocationToken *)token {
+    NSMutableDictionary *dict = [[token dictionaryValue] mutableCopy] ?: [NSMutableDictionary new];
+
+    NSString *verificationLevel = [self stringForVerificationLevel:token.verificationLevel];
+    if (verificationLevel) {
+        dict[@"verificationLevel"] = verificationLevel;
+    } else {
+        [dict removeObjectForKey:@"verificationLevel"];
+    }
+
+    NSString *requiredVerificationLevel = [self stringForVerificationLevel:token.requiredVerificationLevel];
+    if (requiredVerificationLevel) {
+        dict[@"requiredVerificationLevel"] = requiredVerificationLevel;
+    } else {
+        [dict removeObjectForKey:@"requiredVerificationLevel"];
+    }
+
+    return dict;
+}
+
+- (RadarTrackVerifiedCompletionHandler)trackVerifiedCompletionHandler:(FlutterResult)result {
+    return ^(RadarStatus status, RadarVerifiedLocationToken* token) {
         NSMutableDictionary *dict = [NSMutableDictionary new];
         [dict setObject:[Radar stringForStatus:status] forKey:@"status"];
         if (token) {
-            [dict setObject:[token dictionaryValue] forKey:@"token"];
+            [dict setObject:[self dictionaryForVerifiedLocationToken:token] forKey:@"token"];
         }
         result(dict);
     };
-
-    [Radar trackVerifiedWithBeacons:beacons desiredAccuracy:desiredAccuracy reason:reason transactionId:transactionId completionHandler:completionHandler];
 }
 
 - (void)getVerifiedLocationToken:(FlutterResult)result {
-    RadarTrackVerifiedCompletionHandler completionHandler = ^(RadarStatus status, RadarVerifiedLocationToken* token) {
-        NSMutableDictionary *dict = [NSMutableDictionary new];
-        [dict setObject:[Radar stringForStatus:status] forKey:@"status"];
-        if (token) {
-            [dict setObject:[token dictionaryValue] forKey:@"token"];
-        }
-        result(dict);
-    };
-
-    [Radar getVerifiedLocationToken:completionHandler];
+    [Radar getVerifiedLocationToken:[self trackVerifiedCompletionHandler:result]];
 }
 
 - (RadarValidateAddressCompletionHandler)validateAddressCompletionHandler:(FlutterResult)result {
@@ -1417,7 +1464,7 @@ RadarFlutterSharedEventCoordinator(void) {
 }
 
 - (void)didUpdateToken:(RadarVerifiedLocationToken *)token {
-    NSDictionary *dict = @{@"token": [token dictionaryValue]};    
+    NSDictionary *dict = @{@"token": [self dictionaryForVerifiedLocationToken:token]};
 
     [self deliverEventMethod:@"token" payload:dict];   
 }

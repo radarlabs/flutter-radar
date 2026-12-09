@@ -54,7 +54,7 @@ android {
 }
 
 dependencies {
-    implementation 'io.radar:sdk:5.0.0'
+    implementation 'io.radar:sdk:5.1.0'
     implementation "com.google.android.play:integrity:1.2.0"
 }
 

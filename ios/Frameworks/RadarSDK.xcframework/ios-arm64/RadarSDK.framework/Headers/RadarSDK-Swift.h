@@ -813,9 +813,6 @@ SWIFT_CLASS_NAMED("RadarInitializeOptions")
 @property (nonatomic) BOOL autoLogNotificationConversions;
 @property (nonatomic) BOOL autoHandleNotificationDeepLinks;
 @property (nonatomic) BOOL silentPush;
-/// Whether <code>trackVerified()</code> retries against a secondary verified host when the primary
-/// verified host returns a non-Radar response. Default <code>true</code>.
-@property (nonatomic) BOOL trackVerifiedAutoFailover;
 /// Request and resource timeout in seconds for standard API calls. Default 10 seconds.
 /// Invalid values (non-finite or ≤ 0) fall back to the default; values are
 /// clamped to the range 1…300.
@@ -840,6 +837,8 @@ SWIFT_PROTOCOL("_TtP8RadarSDK29RadarLocationManagerSwiftHost_")
 - (void)setStarted:(BOOL)started;
 - (int32_t)startedInterval SWIFT_WARN_UNUSED_RESULT;
 - (void)setStartedInterval:(int32_t)interval;
+- (BOOL)startedContinuousUpdates SWIFT_WARN_UNUSED_RESULT;
+- (void)setStartedContinuousUpdates:(BOOL)continuousUpdates;
 - (BOOL)sending SWIFT_WARN_UNUSED_RESULT;
 - (void)setSending:(BOOL)sending;
 - (NSTimer * _Nullable)timer SWIFT_WARN_UNUSED_RESULT;
@@ -1196,6 +1195,27 @@ SWIFT_CLASS_NAMED("RadarTimeZone")
 - (nonnull instancetype)init SWIFT_UNAVAILABLE;
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 - (NSDictionary * _Nonnull)dictionaryValue SWIFT_WARN_UNUSED_RESULT;
+@end
+
+enum RadarVerificationLevel : NSInteger;
+/// Options for <code>Radar.trackVerified(options:completionHandler:)</code>.
+SWIFT_CLASS_NAMED("RadarTrackVerifiedOptions")
+@interface RadarTrackVerifiedOptions : NSObject
+/// A boolean indicating whether to range beacons. Default <code>false</code>. Ignored in an IP-only check.
+@property (nonatomic) BOOL beacons;
+/// The desired accuracy. Default <code>.medium</code>. Ignored in an IP-only check.
+@property (nonatomic) RadarTrackingOptionsDesiredAccuracy desiredAccuracy;
+/// An optional reason, displayed in the dashboard and reports.
+@property (nonatomic, copy) NSString * _Nullable reason;
+/// An optional transaction ID, displayed in the dashboard and reports.
+@property (nonatomic, copy) NSString * _Nullable transactionId;
+/// The level of check to run. Default <code>.precise</code>, which always uses the device location. <code>.ip</code> uses the
+/// device location when the app already has location permission; otherwise it runs an IP-only check, with no
+/// location request and no permission prompt. An IP-only check ignores <code>beacons</code> and <code>desiredAccuracy</code>.
+/// The token’s <code>verificationLevel</code> tells which check ran.
+/// <code>.unknown</code> runs a precise check.
+@property (nonatomic) enum RadarVerificationLevel verificationLevel;
+- (nonnull instancetype)init OBJC_DESIGNATED_INITIALIZER;
 @end
 
 /// An options class used to configure background tracking.
@@ -1650,6 +1670,16 @@ SWIFT_CLASS_NAMED("RadarUserLocationInsights")
 - (NSDictionary * _Nonnull)dictionaryValue SWIFT_WARN_UNUSED_RESULT;
 @end
 
+/// The level of a verified location check.
+typedef SWIFT_ENUM_NAMED(NSInteger, RadarVerificationLevel, "RadarVerificationLevel", open) {
+/// No known level. For <code>requiredVerificationLevel</code>, this means that no step-up is required.
+  RadarVerificationLevelUnknown = 0,
+/// A check that uses device, network, and IP signals, but not the device location.
+  RadarVerificationLevelIp = 1,
+/// A check that uses the device location.
+  RadarVerificationLevelPrecise = 2,
+};
+
 /// Represents a user’s verified location.
 /// seealso:
 /// https://radar.com/documentation/fraud
@@ -1677,6 +1707,13 @@ SWIFT_CLASS_NAMED("RadarVerifiedLocationToken")
 @property (nonatomic, readonly, copy) NSString * _Nullable _id;
 /// The response dictionary.
 @property (nonatomic, readonly, copy) NSDictionary * _Nullable fullDict;
+/// The level of the check that ran. If the response does not include a known level, this is the
+/// level that the SDK requested. Default <code>precise</code>.
+@property (nonatomic, readonly) enum RadarVerificationLevel verificationLevel;
+/// The level that the app must run next. <code>precise</code> means that the app must run a precise
+/// check. <code>unknown</code> means that no step-up is required.
+/// Use this property, not <code>passed</code>, to decide on a step-up. The backend must verify the result.
+@property (nonatomic, readonly) enum RadarVerificationLevel requiredVerificationLevel;
 - (nonnull instancetype)init SWIFT_UNAVAILABLE;
 + (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
 - (NSDictionary * _Nonnull)dictionaryValue SWIFT_WARN_UNUSED_RESULT;

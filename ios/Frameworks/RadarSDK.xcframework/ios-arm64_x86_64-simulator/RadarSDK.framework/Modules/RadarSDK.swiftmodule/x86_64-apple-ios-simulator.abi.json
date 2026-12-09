@@ -8134,6 +8134,110 @@
             ]
           },
           {
+            "kind": "Var",
+            "name": "verificationLevel",
+            "printedName": "verificationLevel",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "RadarVerificationLevel",
+                "printedName": "RadarSDK.RadarVerificationLevel",
+                "usr": "c:@M@RadarSDK@E@RadarVerificationLevel"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@RadarSDK@objc(cs)RadarVerifiedLocationToken(py)verificationLevel",
+            "mangledName": "$s8RadarSDK0A21VerifiedLocationTokenC17verificationLevelAA0a12VerificationG0Ovp",
+            "moduleName": "RadarSDK",
+            "declAttributes": [
+              "HasInitialValue",
+              "Final",
+              "HasStorage",
+              "SetterAccess",
+              "AccessControl",
+              "RawDocComment",
+              "ObjC"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "RadarVerificationLevel",
+                    "printedName": "RadarSDK.RadarVerificationLevel",
+                    "usr": "c:@M@RadarSDK@E@RadarVerificationLevel"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@RadarSDK@objc(cs)RadarVerifiedLocationToken(im)verificationLevel",
+                "mangledName": "$s8RadarSDK0A21VerifiedLocationTokenC17verificationLevelAA0a12VerificationG0Ovg",
+                "moduleName": "RadarSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "requiredVerificationLevel",
+            "printedName": "requiredVerificationLevel",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "RadarVerificationLevel",
+                "printedName": "RadarSDK.RadarVerificationLevel",
+                "usr": "c:@M@RadarSDK@E@RadarVerificationLevel"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@RadarSDK@objc(cs)RadarVerifiedLocationToken(py)requiredVerificationLevel",
+            "mangledName": "$s8RadarSDK0A21VerifiedLocationTokenC25requiredVerificationLevelAA0agH0Ovp",
+            "moduleName": "RadarSDK",
+            "declAttributes": [
+              "HasInitialValue",
+              "Final",
+              "HasStorage",
+              "SetterAccess",
+              "AccessControl",
+              "RawDocComment",
+              "ObjC"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "RadarVerificationLevel",
+                    "printedName": "RadarSDK.RadarVerificationLevel",
+                    "usr": "c:@M@RadarSDK@E@RadarVerificationLevel"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@RadarSDK@objc(cs)RadarVerifiedLocationToken(im)requiredVerificationLevel",
+                "mangledName": "$s8RadarSDK0A21VerifiedLocationTokenC25requiredVerificationLevelAA0agH0Ovg",
+                "moduleName": "RadarSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
             "kind": "Function",
             "name": "dictionaryValue",
             "printedName": "dictionaryValue()",
@@ -10474,99 +10578,6 @@
                 "declKind": "Accessor",
                 "usr": "s:8RadarSDK0A17InitializeOptionsC10silentPushSbvM",
                 "mangledName": "$s8RadarSDK0A17InitializeOptionsC10silentPushSbvM",
-                "moduleName": "RadarSDK",
-                "implicit": true,
-                "accessorKind": "_modify"
-              }
-            ]
-          },
-          {
-            "kind": "Var",
-            "name": "trackVerifiedAutoFailover",
-            "printedName": "trackVerifiedAutoFailover",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "c:@M@RadarSDK@objc(cs)RadarInitializeOptions(py)trackVerifiedAutoFailover",
-            "mangledName": "$s8RadarSDK0A17InitializeOptionsC25trackVerifiedAutoFailoverSbvp",
-            "moduleName": "RadarSDK",
-            "declAttributes": [
-              "HasStorage",
-              "AccessControl",
-              "RawDocComment",
-              "ObjC"
-            ],
-            "hasStorage": true,
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Bool",
-                    "printedName": "Swift.Bool",
-                    "usr": "s:Sb"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "c:@M@RadarSDK@objc(cs)RadarInitializeOptions(im)trackVerifiedAutoFailover",
-                "mangledName": "$s8RadarSDK0A17InitializeOptionsC25trackVerifiedAutoFailoverSbvg",
-                "moduleName": "RadarSDK",
-                "implicit": true,
-                "declAttributes": [
-                  "ObjC"
-                ],
-                "accessorKind": "get"
-              },
-              {
-                "kind": "Accessor",
-                "name": "Set",
-                "printedName": "Set()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Void",
-                    "printedName": "()"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Bool",
-                    "printedName": "Swift.Bool",
-                    "usr": "s:Sb"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "c:@M@RadarSDK@objc(cs)RadarInitializeOptions(im)setTrackVerifiedAutoFailover:",
-                "mangledName": "$s8RadarSDK0A17InitializeOptionsC25trackVerifiedAutoFailoverSbvs",
-                "moduleName": "RadarSDK",
-                "implicit": true,
-                "declAttributes": [
-                  "ObjC"
-                ],
-                "accessorKind": "set"
-              },
-              {
-                "kind": "Accessor",
-                "name": "Modify",
-                "printedName": "Modify()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Void",
-                    "printedName": "()"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:8RadarSDK0A17InitializeOptionsC25trackVerifiedAutoFailoverSbvM",
-                "mangledName": "$s8RadarSDK0A17InitializeOptionsC25trackVerifiedAutoFailoverSbvM",
                 "moduleName": "RadarSDK",
                 "implicit": true,
                 "accessorKind": "_modify"
@@ -16145,6 +16156,61 @@
           },
           {
             "kind": "Function",
+            "name": "startedContinuousUpdates",
+            "printedName": "startedContinuousUpdates()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@RadarSDK@objc(pl)RadarLocationManagerSwiftHost(im)startedContinuousUpdates",
+            "mangledName": "$s8RadarSDK0A24LocationManagerSwiftHostP24startedContinuousUpdatesSbyF",
+            "moduleName": "RadarSDK",
+            "genericSig": "<τ_0_0 where τ_0_0 : RadarSDK.RadarLocationManagerSwiftHost>",
+            "sugared_genericSig": "<Self where Self : RadarSDK.RadarLocationManagerSwiftHost>",
+            "protocolReq": true,
+            "declAttributes": [
+              "ObjC"
+            ],
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "setStartedContinuousUpdates",
+            "printedName": "setStartedContinuousUpdates(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@RadarSDK@objc(pl)RadarLocationManagerSwiftHost(im)setStartedContinuousUpdates:",
+            "mangledName": "$s8RadarSDK0A24LocationManagerSwiftHostP27setStartedContinuousUpdatesyySbF",
+            "moduleName": "RadarSDK",
+            "genericSig": "<τ_0_0 where τ_0_0 : RadarSDK.RadarLocationManagerSwiftHost>",
+            "sugared_genericSig": "<Self where Self : RadarSDK.RadarLocationManagerSwiftHost>",
+            "protocolReq": true,
+            "declAttributes": [
+              "ObjC"
+            ],
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "sending",
             "printedName": "sending()",
             "children": [
@@ -17231,6 +17297,926 @@
             ],
             "usr": "s:SY",
             "mangledName": "$sSY"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "RadarSDK",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "RadarVerificationLevel",
+        "printedName": "RadarVerificationLevel",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "unknown",
+            "printedName": "unknown",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(RadarSDK.RadarVerificationLevel.Type) -> RadarSDK.RadarVerificationLevel",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "RadarVerificationLevel",
+                    "printedName": "RadarSDK.RadarVerificationLevel",
+                    "usr": "c:@M@RadarSDK@E@RadarVerificationLevel"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "RadarSDK.RadarVerificationLevel.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "RadarVerificationLevel",
+                        "printedName": "RadarSDK.RadarVerificationLevel",
+                        "usr": "c:@M@RadarSDK@E@RadarVerificationLevel"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@RadarSDK@E@RadarVerificationLevel@RadarVerificationLevelUnknown",
+            "mangledName": "$s8RadarSDK0A17VerificationLevelO7unknownyA2CmF",
+            "moduleName": "RadarSDK",
+            "declAttributes": [
+              "RawDocComment",
+              "ObjC"
+            ],
+            "fixedbinaryorder": 0
+          },
+          {
+            "kind": "Var",
+            "name": "ip",
+            "printedName": "ip",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(RadarSDK.RadarVerificationLevel.Type) -> RadarSDK.RadarVerificationLevel",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "RadarVerificationLevel",
+                    "printedName": "RadarSDK.RadarVerificationLevel",
+                    "usr": "c:@M@RadarSDK@E@RadarVerificationLevel"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "RadarSDK.RadarVerificationLevel.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "RadarVerificationLevel",
+                        "printedName": "RadarSDK.RadarVerificationLevel",
+                        "usr": "c:@M@RadarSDK@E@RadarVerificationLevel"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@RadarSDK@E@RadarVerificationLevel@RadarVerificationLevelIp",
+            "mangledName": "$s8RadarSDK0A17VerificationLevelO2ipyA2CmF",
+            "moduleName": "RadarSDK",
+            "declAttributes": [
+              "RawDocComment",
+              "ObjC"
+            ],
+            "fixedbinaryorder": 1
+          },
+          {
+            "kind": "Var",
+            "name": "precise",
+            "printedName": "precise",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(RadarSDK.RadarVerificationLevel.Type) -> RadarSDK.RadarVerificationLevel",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "RadarVerificationLevel",
+                    "printedName": "RadarSDK.RadarVerificationLevel",
+                    "usr": "c:@M@RadarSDK@E@RadarVerificationLevel"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "RadarSDK.RadarVerificationLevel.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "RadarVerificationLevel",
+                        "printedName": "RadarSDK.RadarVerificationLevel",
+                        "usr": "c:@M@RadarSDK@E@RadarVerificationLevel"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "c:@M@RadarSDK@E@RadarVerificationLevel@RadarVerificationLevelPrecise",
+            "mangledName": "$s8RadarSDK0A17VerificationLevelO7preciseyA2CmF",
+            "moduleName": "RadarSDK",
+            "declAttributes": [
+              "RawDocComment",
+              "ObjC"
+            ],
+            "fixedbinaryorder": 2
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(rawValue:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "RadarSDK.RadarVerificationLevel?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "RadarVerificationLevel",
+                    "printedName": "RadarSDK.RadarVerificationLevel",
+                    "usr": "c:@M@RadarSDK@E@RadarVerificationLevel"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:8RadarSDK0A17VerificationLevelO8rawValueACSgSi_tcfc",
+            "mangledName": "$s8RadarSDK0A17VerificationLevelO8rawValueACSgSi_tcfc",
+            "moduleName": "RadarSDK",
+            "implicit": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "rawValue",
+            "printedName": "rawValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:8RadarSDK0A17VerificationLevelO8rawValueSivp",
+            "mangledName": "$s8RadarSDK0A17VerificationLevelO8rawValueSivp",
+            "moduleName": "RadarSDK",
+            "implicit": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8RadarSDK0A17VerificationLevelO8rawValueSivg",
+                "mangledName": "$s8RadarSDK0A17VerificationLevelO8rawValueSivg",
+                "moduleName": "RadarSDK",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "c:@M@RadarSDK@E@RadarVerificationLevel",
+        "mangledName": "$s8RadarSDK0A17VerificationLevelO",
+        "moduleName": "RadarSDK",
+        "objc_name": "RadarVerificationLevel",
+        "declAttributes": [
+          "AccessControl",
+          "ObjC",
+          "RawDocComment"
+        ],
+        "enumRawTypeName": "Int",
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "RawRepresentable",
+            "printedName": "RawRepresentable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "RawValue",
+                "printedName": "RawValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:SY",
+            "mangledName": "$sSY"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "RadarSDK",
+        "declAttributes": [
+          "RawDocComment"
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "RadarTrackVerifiedOptions",
+        "printedName": "RadarTrackVerifiedOptions",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "beacons",
+            "printedName": "beacons",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@RadarSDK@objc(cs)RadarTrackVerifiedOptions(py)beacons",
+            "mangledName": "$s8RadarSDK0A20TrackVerifiedOptionsC7beaconsSbvp",
+            "moduleName": "RadarSDK",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment",
+              "ObjC"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@RadarSDK@objc(cs)RadarTrackVerifiedOptions(im)beacons",
+                "mangledName": "$s8RadarSDK0A20TrackVerifiedOptionsC7beaconsSbvg",
+                "moduleName": "RadarSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@RadarSDK@objc(cs)RadarTrackVerifiedOptions(im)setBeacons:",
+                "mangledName": "$s8RadarSDK0A20TrackVerifiedOptionsC7beaconsSbvs",
+                "moduleName": "RadarSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8RadarSDK0A20TrackVerifiedOptionsC7beaconsSbvM",
+                "mangledName": "$s8RadarSDK0A20TrackVerifiedOptionsC7beaconsSbvM",
+                "moduleName": "RadarSDK",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "desiredAccuracy",
+            "printedName": "desiredAccuracy",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "RadarTrackingOptionsDesiredAccuracy",
+                "printedName": "RadarSDK.RadarTrackingOptionsDesiredAccuracy",
+                "usr": "c:@E@RadarTrackingOptionsDesiredAccuracy"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@RadarSDK@objc(cs)RadarTrackVerifiedOptions(py)desiredAccuracy",
+            "mangledName": "$s8RadarSDK0A20TrackVerifiedOptionsC15desiredAccuracySo0a8Trackinge7DesiredG0Vvp",
+            "moduleName": "RadarSDK",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment",
+              "ObjC"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "RadarTrackingOptionsDesiredAccuracy",
+                    "printedName": "RadarSDK.RadarTrackingOptionsDesiredAccuracy",
+                    "usr": "c:@E@RadarTrackingOptionsDesiredAccuracy"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@RadarSDK@objc(cs)RadarTrackVerifiedOptions(im)desiredAccuracy",
+                "mangledName": "$s8RadarSDK0A20TrackVerifiedOptionsC15desiredAccuracySo0a8Trackinge7DesiredG0Vvg",
+                "moduleName": "RadarSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "RadarTrackingOptionsDesiredAccuracy",
+                    "printedName": "RadarSDK.RadarTrackingOptionsDesiredAccuracy",
+                    "usr": "c:@E@RadarTrackingOptionsDesiredAccuracy"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@RadarSDK@objc(cs)RadarTrackVerifiedOptions(im)setDesiredAccuracy:",
+                "mangledName": "$s8RadarSDK0A20TrackVerifiedOptionsC15desiredAccuracySo0a8Trackinge7DesiredG0Vvs",
+                "moduleName": "RadarSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8RadarSDK0A20TrackVerifiedOptionsC15desiredAccuracySo0a8Trackinge7DesiredG0VvM",
+                "mangledName": "$s8RadarSDK0A20TrackVerifiedOptionsC15desiredAccuracySo0a8Trackinge7DesiredG0VvM",
+                "moduleName": "RadarSDK",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "reason",
+            "printedName": "reason",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@RadarSDK@objc(cs)RadarTrackVerifiedOptions(py)reason",
+            "mangledName": "$s8RadarSDK0A20TrackVerifiedOptionsC6reasonSSSgvp",
+            "moduleName": "RadarSDK",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment",
+              "ObjC"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@RadarSDK@objc(cs)RadarTrackVerifiedOptions(im)reason",
+                "mangledName": "$s8RadarSDK0A20TrackVerifiedOptionsC6reasonSSSgvg",
+                "moduleName": "RadarSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@RadarSDK@objc(cs)RadarTrackVerifiedOptions(im)setReason:",
+                "mangledName": "$s8RadarSDK0A20TrackVerifiedOptionsC6reasonSSSgvs",
+                "moduleName": "RadarSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8RadarSDK0A20TrackVerifiedOptionsC6reasonSSSgvM",
+                "mangledName": "$s8RadarSDK0A20TrackVerifiedOptionsC6reasonSSSgvM",
+                "moduleName": "RadarSDK",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "transactionId",
+            "printedName": "transactionId",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@RadarSDK@objc(cs)RadarTrackVerifiedOptions(py)transactionId",
+            "mangledName": "$s8RadarSDK0A20TrackVerifiedOptionsC13transactionIdSSSgvp",
+            "moduleName": "RadarSDK",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment",
+              "ObjC"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@RadarSDK@objc(cs)RadarTrackVerifiedOptions(im)transactionId",
+                "mangledName": "$s8RadarSDK0A20TrackVerifiedOptionsC13transactionIdSSSgvg",
+                "moduleName": "RadarSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@RadarSDK@objc(cs)RadarTrackVerifiedOptions(im)setTransactionId:",
+                "mangledName": "$s8RadarSDK0A20TrackVerifiedOptionsC13transactionIdSSSgvs",
+                "moduleName": "RadarSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8RadarSDK0A20TrackVerifiedOptionsC13transactionIdSSSgvM",
+                "mangledName": "$s8RadarSDK0A20TrackVerifiedOptionsC13transactionIdSSSgvM",
+                "moduleName": "RadarSDK",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "verificationLevel",
+            "printedName": "verificationLevel",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "RadarVerificationLevel",
+                "printedName": "RadarSDK.RadarVerificationLevel",
+                "usr": "c:@M@RadarSDK@E@RadarVerificationLevel"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@RadarSDK@objc(cs)RadarTrackVerifiedOptions(py)verificationLevel",
+            "mangledName": "$s8RadarSDK0A20TrackVerifiedOptionsC17verificationLevelAA0a12VerificationG0Ovp",
+            "moduleName": "RadarSDK",
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment",
+              "ObjC"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "RadarVerificationLevel",
+                    "printedName": "RadarSDK.RadarVerificationLevel",
+                    "usr": "c:@M@RadarSDK@E@RadarVerificationLevel"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@RadarSDK@objc(cs)RadarTrackVerifiedOptions(im)verificationLevel",
+                "mangledName": "$s8RadarSDK0A20TrackVerifiedOptionsC17verificationLevelAA0a12VerificationG0Ovg",
+                "moduleName": "RadarSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "RadarVerificationLevel",
+                    "printedName": "RadarSDK.RadarVerificationLevel",
+                    "usr": "c:@M@RadarSDK@E@RadarVerificationLevel"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "c:@M@RadarSDK@objc(cs)RadarTrackVerifiedOptions(im)setVerificationLevel:",
+                "mangledName": "$s8RadarSDK0A20TrackVerifiedOptionsC17verificationLevelAA0a12VerificationG0Ovs",
+                "moduleName": "RadarSDK",
+                "implicit": true,
+                "declAttributes": [
+                  "ObjC"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:8RadarSDK0A20TrackVerifiedOptionsC17verificationLevelAA0a12VerificationG0OvM",
+                "mangledName": "$s8RadarSDK0A20TrackVerifiedOptionsC17verificationLevelAA0a12VerificationG0OvM",
+                "moduleName": "RadarSDK",
+                "implicit": true,
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "RadarTrackVerifiedOptions",
+                "printedName": "RadarSDK.RadarTrackVerifiedOptions",
+                "usr": "c:@M@RadarSDK@objc(cs)RadarTrackVerifiedOptions"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "c:@M@RadarSDK@objc(cs)RadarTrackVerifiedOptions(im)init",
+            "mangledName": "$s8RadarSDK0A20TrackVerifiedOptionsCACycfc",
+            "moduleName": "RadarSDK",
+            "overriding": true,
+            "objc_name": "init",
+            "declAttributes": [
+              "Dynamic",
+              "ObjC",
+              "Override",
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:@M@RadarSDK@objc(cs)RadarTrackVerifiedOptions",
+        "mangledName": "$s8RadarSDK0A20TrackVerifiedOptionsC",
+        "moduleName": "RadarSDK",
+        "objc_name": "RadarTrackVerifiedOptions",
+        "declAttributes": [
+          "AccessControl",
+          "ObjCMembers",
+          "ObjC",
+          "RawDocComment"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
           }
         ]
       },
@@ -38373,42 +39359,42 @@
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarTraceManager.swift",
       "kind": "Array",
-      "offset": 2345,
+      "offset": 2398,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarTraceManager.swift",
       "kind": "BooleanLiteral",
-      "offset": 2464,
+      "offset": 2517,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarTraceManager.swift",
       "kind": "BooleanLiteral",
-      "offset": 2499,
+      "offset": 2552,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarTraceManager.swift",
       "kind": "IntegerLiteral",
-      "offset": 2537,
+      "offset": 2590,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarTraceManager.swift",
       "kind": "IntegerLiteral",
-      "offset": 2571,
+      "offset": 2624,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarTraceManager.swift",
       "kind": "StringLiteral",
-      "offset": 8173,
+      "offset": 8715,
       "length": 9,
       "value": "\"Bearer \""
     },
@@ -38583,112 +39569,112 @@
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarAPIHelper.swift",
       "kind": "Array",
-      "offset": 1485,
+      "offset": 2354,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarAPIHelper.swift",
       "kind": "Dictionary",
-      "offset": 1525,
+      "offset": 2394,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarAPIHelper.swift",
       "kind": "Dictionary",
-      "offset": 1561,
+      "offset": 2430,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarAPIHelper.swift",
       "kind": "Array",
-      "offset": 2102,
+      "offset": 2971,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarAPIHelper.swift",
       "kind": "Dictionary",
-      "offset": 2142,
+      "offset": 3011,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarAPIHelper.swift",
       "kind": "Array",
-      "offset": 5388,
+      "offset": 6257,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarAPIHelper.swift",
       "kind": "Dictionary",
-      "offset": 5428,
+      "offset": 6297,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarAPIHelper.swift",
       "kind": "Dictionary",
-      "offset": 5464,
+      "offset": 6333,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarAPIHelper.swift",
       "kind": "Array",
-      "offset": 6064,
+      "offset": 6933,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarAPIHelper.swift",
       "kind": "Dictionary",
-      "offset": 6104,
+      "offset": 6973,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarAPIHelper.swift",
       "kind": "Array",
-      "offset": 7261,
+      "offset": 8130,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarAPIHelper.swift",
       "kind": "Dictionary",
-      "offset": 7293,
+      "offset": 8162,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarAPIHelper.swift",
       "kind": "Dictionary",
-      "offset": 7321,
+      "offset": 8190,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarAPIHelper.swift",
       "kind": "Array",
-      "offset": 7586,
+      "offset": 8455,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarAPIHelper.swift",
       "kind": "Dictionary",
-      "offset": 7618,
+      "offset": 8487,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarAPIHelper.swift",
       "kind": "Dictionary",
-      "offset": 7646,
+      "offset": 8515,
       "length": 3,
       "value": "[]"
     },
@@ -38933,21 +39919,42 @@
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarInitializeOptions.swift",
       "kind": "IntegerLiteral",
-      "offset": 295,
+      "offset": 287,
       "length": 2,
       "value": "10"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarInitializeOptions.swift",
       "kind": "IntegerLiteral",
-      "offset": 369,
+      "offset": 347,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarInitializeOptions.swift",
+      "kind": "IntegerLiteral",
+      "offset": 406,
+      "length": 3,
+      "value": "300"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarInitializeOptions.swift",
+      "kind": "IntegerLiteral",
+      "offset": 481,
       "length": 2,
       "value": "10"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarInitializeOptions.swift",
+      "kind": "IntegerLiteral",
+      "offset": 2727,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarInitializeOptions.swift",
       "kind": "BooleanLiteral",
-      "offset": 3453,
+      "offset": 3629,
       "length": 5,
       "value": "false"
     },
@@ -39290,51 +40297,58 @@
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarLocationManager+Swift.swift",
       "kind": "StringLiteral",
-      "offset": 3564,
+      "offset": 3672,
       "length": 8,
       "value": "\"radar_\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarLocationManager+Swift.swift",
       "kind": "StringLiteral",
-      "offset": 3629,
+      "offset": 3737,
       "length": 15,
       "value": "\"radar_bubble_\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarLocationManager+Swift.swift",
       "kind": "StringLiteral",
-      "offset": 3699,
+      "offset": 3807,
       "length": 17,
       "value": "\"radar_geofence_\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarLocationManager+Swift.swift",
       "kind": "StringLiteral",
-      "offset": 3761,
+      "offset": 3869,
       "length": 15,
       "value": "\"radar_beacon_\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarLocationManager+Swift.swift",
       "kind": "StringLiteral",
-      "offset": 3825,
+      "offset": 3933,
       "length": 13,
       "value": "\"radar_uuid_\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarLocationManager+Swift.swift",
       "kind": "IntegerLiteral",
-      "offset": 3900,
+      "offset": 4008,
       "length": 2,
       "value": "10"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarLocationManager+Swift.swift",
       "kind": "IntegerLiteral",
-      "offset": 3965,
+      "offset": 4073,
       "length": 1,
       "value": "0"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarLocationManager+Swift.swift",
+      "kind": "IntegerLiteral",
+      "offset": 4317,
+      "length": 1,
+      "value": "5"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarLocationManager+SwiftMotion.swift",
@@ -39566,6 +40580,34 @@
       "offset": 596,
       "length": 1,
       "value": "2"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarVerificationLevel.swift",
+      "kind": "IntegerLiteral",
+      "offset": 367,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarVerificationLevel.swift",
+      "kind": "IntegerLiteral",
+      "offset": 472,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarVerificationLevel.swift",
+      "kind": "IntegerLiteral",
+      "offset": 584,
+      "length": 1,
+      "value": "2"
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarTrackVerifiedOptions.swift",
+      "kind": "BooleanLiteral",
+      "offset": 434,
+      "length": 5,
+      "value": "false"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarRoute.swift",
@@ -40881,7 +41923,7 @@
       "kind": "StringLiteral",
       "offset": 1976,
       "length": 7,
-      "value": "\"4.0.0\""
+      "value": "\"4.1.0\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
@@ -40899,218 +41941,225 @@
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
+      "kind": "StringLiteral",
+      "offset": 5266,
+      "length": 8,
+      "value": "\"Native\""
+    },
+    {
+      "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "Dictionary",
-      "offset": 6729,
+      "offset": 6897,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "Dictionary",
-      "offset": 6791,
+      "offset": 6959,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "Dictionary",
-      "offset": 6859,
+      "offset": 7027,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "StringLiteral",
-      "offset": 6895,
+      "offset": 7063,
       "length": 6,
       "value": "\"name\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "StringLiteral",
-      "offset": 6908,
+      "offset": 7076,
       "length": 21,
       "value": "\"CFBundleDisplayName\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "StringLiteral",
-      "offset": 6945,
+      "offset": 7113,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "StringLiteral",
-      "offset": 6965,
+      "offset": 7133,
       "length": 9,
       "value": "\"version\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "StringLiteral",
-      "offset": 6981,
+      "offset": 7149,
       "length": 28,
       "value": "\"CFBundleShortVersionString\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "StringLiteral",
-      "offset": 7025,
+      "offset": 7193,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "StringLiteral",
-      "offset": 7045,
+      "offset": 7213,
       "length": 7,
       "value": "\"build\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "StringLiteral",
-      "offset": 7059,
+      "offset": 7227,
       "length": 17,
       "value": "\"CFBundleVersion\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "StringLiteral",
-      "offset": 7092,
+      "offset": 7260,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "StringLiteral",
-      "offset": 7112,
+      "offset": 7280,
       "length": 11,
       "value": "\"namespace\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "StringLiteral",
-      "offset": 7157,
+      "offset": 7325,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "BooleanLiteral",
-      "offset": 7258,
+      "offset": 7426,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "StringLiteral",
-      "offset": 7470,
+      "offset": 7638,
       "length": 19,
       "value": "\"UIBackgroundModes\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "BooleanLiteral",
-      "offset": 7538,
+      "offset": 7706,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "StringLiteral",
-      "offset": 7594,
+      "offset": 7762,
       "length": 10,
       "value": "\"location\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "StringLiteral",
-      "offset": 8054,
+      "offset": 8222,
       "length": 20,
       "value": "\"GRANTED_FOREGROUND\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "StringLiteral",
-      "offset": 8126,
+      "offset": 8294,
       "length": 20,
       "value": "\"GRANTED_BACKGROUND\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "StringLiteral",
-      "offset": 8188,
+      "offset": 8356,
       "length": 8,
       "value": "\"DENIED\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "StringLiteral",
-      "offset": 8242,
+      "offset": 8410,
       "length": 8,
       "value": "\"DENIED\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "StringLiteral",
-      "offset": 8299,
+      "offset": 8467,
       "length": 16,
       "value": "\"NOT_DETERMINED\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "StringLiteral",
-      "offset": 8361,
+      "offset": 8529,
       "length": 16,
       "value": "\"NOT_DETERMINED\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "StringLiteral",
-      "offset": 8644,
+      "offset": 8812,
       "length": 9,
       "value": "\"REDUCED\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "StringLiteral",
-      "offset": 8709,
+      "offset": 8877,
       "length": 6,
       "value": "\"FULL\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "StringLiteral",
-      "offset": 8769,
+      "offset": 8937,
       "length": 6,
       "value": "\"FULL\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "StringLiteral",
-      "offset": 8826,
+      "offset": 8994,
       "length": 6,
       "value": "\"FULL\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "StringLiteral",
-      "offset": 11858,
+      "offset": 12026,
       "length": 13,
       "value": "\"en_US_POSIX\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "StringLiteral",
-      "offset": 11904,
+      "offset": 12072,
       "length": 28,
       "value": "\"yyyy-MM-dd'T'HH:mm:ss.SSSZ\""
     },
     {
       "filePath": "\/Users\/runner\/work\/radar-sdk-ios\/radar-sdk-ios\/RadarSDK\/RadarUtils.swift",
       "kind": "IntegerLiteral",
-      "offset": 11987,
+      "offset": 12155,
       "length": 1,
       "value": "0"
     }

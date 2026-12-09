@@ -45,6 +45,7 @@ import io.radar.sdk.RadarReceiver;
 import io.radar.sdk.RadarVerifiedReceiver;
 import io.radar.sdk.RadarNotificationOptions;
 import io.radar.sdk.RadarTrackingOptions;
+import io.radar.sdk.RadarTrackVerifiedOptions;
 import io.radar.sdk.RadarTripOptions;
 import io.radar.sdk.model.RadarAddress;
 import io.radar.sdk.model.RadarContext;
@@ -57,6 +58,7 @@ import io.radar.sdk.model.RadarTrip;
 import io.radar.sdk.model.RadarTripLeg;
 import io.radar.sdk.model.RadarRouteMatrix;
 import io.radar.sdk.RadarTrackingOptions.RadarTrackingOptionsForegroundService;
+import io.radar.sdk.model.RadarVerificationLevel;
 import io.radar.sdk.model.RadarVerifiedLocationToken;
 import io.radar.sdk.model.RadarInAppMessage;
 import io.radar.sdk.model.RadarRevealRiskToken;
@@ -511,7 +513,7 @@ public class RadarFlutterPlugin implements FlutterPlugin, ActivityAware, Request
             .edit();
 
         editor.putString("x_platform_sdk_type", "Flutter");
-        editor.putString("x_platform_sdk_version", "4.0.0");
+        editor.putString("x_platform_sdk_version", "4.1.0");
         editor.apply();
 
         Radar.initialize(
@@ -1591,7 +1593,57 @@ public class RadarFlutterPlugin implements FlutterPlugin, ActivityAware, Request
             }
         }
 
-        Radar.RadarTrackVerifiedCallback callback = new Radar.RadarTrackVerifiedCallback() {
+        String verificationLevelStr = call.hasArgument("verificationLevel") ? call.argument("verificationLevel") : null;
+
+        RadarTrackVerifiedOptions options = RadarTrackVerifiedOptions.builder()
+            .beacons(beacons != null ? beacons : false)
+            .desiredAccuracy(desiredAccuracy)
+            .reason(reason)
+            .transactionId(transactionId)
+            .verificationLevel(verificationLevelFor(verificationLevelStr))
+            .build();
+
+        Radar.trackVerified(options, trackVerifiedCallback(result));
+    }
+
+    /**
+     * A missing or unrecognized level runs a precise check, the SDK default.
+     */
+    private static RadarVerificationLevel verificationLevelFor(String verificationLevelStr) {
+        if (verificationLevelStr != null && verificationLevelStr.toLowerCase(Locale.US).equals("ip")) {
+            return RadarVerificationLevel.IP;
+        }
+
+        return RadarVerificationLevel.PRECISE;
+    }
+
+    /**
+     * Serializes a token for Dart. `toJson()` returns the response the server
+     * sent, which only carries the levels when the server includes them, so the
+     * levels come from the token, which falls back to the requested level.
+     */
+    private static JSONObject jsonForVerifiedLocationToken(RadarVerifiedLocationToken token) throws JSONException {
+        JSONObject obj = new JSONObject();
+        JSONObject json = token.toJson();
+        for (Iterator<String> keys = json.keys(); keys.hasNext(); ) {
+            String key = keys.next();
+            obj.put(key, json.get(key));
+        }
+
+        obj.put("verificationLevel", token.getVerificationLevel().getValue());
+
+        RadarVerificationLevel requiredVerificationLevel = token.getRequiredVerificationLevel();
+        if (requiredVerificationLevel != null) {
+            obj.put("requiredVerificationLevel", requiredVerificationLevel.getValue());
+        } else {
+            obj.remove("requiredVerificationLevel");
+        }
+
+        return obj;
+    }
+
+    private static Radar.RadarTrackVerifiedCallback trackVerifiedCallback(final Result result) {
+        return new Radar.RadarTrackVerifiedCallback() {
             @Override
             public void onComplete(final Radar.RadarStatus status, final RadarVerifiedLocationToken token) {
                 runOnMainThread(new Runnable() {
@@ -1603,7 +1655,7 @@ public class RadarFlutterPlugin implements FlutterPlugin, ActivityAware, Request
                             // Nullable since Radar Android SDK 5.0.0: a response
                             // the SDK cannot parse completes with a null token.
                             if (token != null) {
-                                obj.put("token", token.toJson());
+                                obj.put("token", jsonForVerifiedLocationToken(token));
                             }
 
                             HashMap<String, Object> map = mapForJson(obj);
@@ -1615,37 +1667,10 @@ public class RadarFlutterPlugin implements FlutterPlugin, ActivityAware, Request
                 });
             }
         };
-
-        Radar.trackVerified(beacons, desiredAccuracy, reason, transactionId, callback);
     }
 
     public static void getVerifiedLocationToken(Result result) {
-        Radar.RadarTrackVerifiedCallback callback = new Radar.RadarTrackVerifiedCallback() {
-            @Override
-            public void onComplete(final Radar.RadarStatus status, final RadarVerifiedLocationToken token) {
-                runOnMainThread(new Runnable() {
-                    @Override
-                    public void run() {
-                        try {
-                            JSONObject obj = new JSONObject();
-                            obj.put("status", status.toString());
-                            // Nullable since Radar Android SDK 5.0.0: a response
-                            // the SDK cannot parse completes with a null token.
-                            if (token != null) {
-                                obj.put("token", token.toJson());
-                            }
-
-                            HashMap<String, Object> map = mapForJson(obj);
-                            result.success(map);
-                        } catch (Exception e) {
-                            result.error(e.toString(), e.getMessage(), e.getMessage());
-                        }
-                    }
-                });
-            }
-        };
-
-        Radar.getVerifiedLocationToken(callback);
+        Radar.getVerifiedLocationToken(trackVerifiedCallback(result));
     }
 
     private static void isSharing(Result result) {
@@ -2029,9 +2054,9 @@ public class RadarFlutterPlugin implements FlutterPlugin, ActivityAware, Request
         @Override
         public void onTokenUpdated(Context context, RadarVerifiedLocationToken token) {
             try {
-                
+
                 JSONObject obj = new JSONObject();
-                obj.put("token", token.toJson());
+                obj.put("token", jsonForVerifiedLocationToken(token));
 
                 HashMap<String, Object> res = mapForJson(obj);
                 eventRouter.route("token", res);
