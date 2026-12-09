@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      // Applies to tests run from VS Code (the Run/Debug links and the Test
+      // view) under example/integration_test. Run scripts/e2e.sh once per
+      // simulator or emulator first to install the app, grant location
+      // permission and set the simulated location.
+      "name": "E2E tests",
+      "type": "dart",
+      "request": "launch",
+      "templateFor": "example/integration_test",
+      "toolArgs": [
+        "--dart-define-from-file=${workspaceFolder}/example/.env.e2e",
+        // Keep the app installed, so its permission and saved keys survive.
+        "--no-uninstall"
+      ]
+    }
+  ]
+}
