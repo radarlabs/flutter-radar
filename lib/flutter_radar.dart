@@ -1099,7 +1099,7 @@ class RadarInitializeOptions {
 
   /// Converts this to the map the native SDK reads.
   ///
-  /// [trackVerifiedAutoFailover] is left out: neither native SDK reads it
+  /// `trackVerifiedAutoFailover` is left out: neither native SDK reads it
   /// anymore.
   Map<String, dynamic> toMap() => {
     if (fraud != null) 'fraud': fraud,
