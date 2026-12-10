@@ -7,7 +7,7 @@
 
 #import <XCTest/XCTest.h>
 
-#import "../../../ios/Classes/RadarFlutterPlugin.h"
+@import flutter_radar;
 
 @interface RadarFlutterPlugin (ArgumentTesting)
 

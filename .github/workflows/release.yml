@@ -15,6 +15,8 @@ jobs:
       - name: Install Flutter
         uses: subosito/flutter-action@v2
         with:
+          # Matches the latest jobs in build.yml.
+          flutter-version: '3.50.2'
           channel: stable
       - name: Install dependencies
         run: flutter pub get

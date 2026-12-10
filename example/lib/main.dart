@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:io' show Platform;
 
+// material_ui, the replacement, needs Flutter 3.47+; the example also builds on 3.44.0.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_radar/flutter_radar.dart';
 import 'package:permission_handler/permission_handler.dart';
