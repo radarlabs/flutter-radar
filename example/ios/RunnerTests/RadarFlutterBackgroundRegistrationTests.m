@@ -10,7 +10,7 @@
 @import RadarSDK;
 
 #import "../../../ios/flutter_radar/Sources/flutter_radar/RadarFlutterBackgroundHandlerStore.h"
-#import "../../../ios/flutter_radar/Sources/flutter_radar/include/flutter_radar/RadarFlutterPlugin.h"
+@import flutter_radar;
 #import "../../../ios/flutter_radar/Sources/flutter_radar/RadarFlutterEventCoordinator.h"
 
 @interface RadarFlutterPlugin (Testing)
