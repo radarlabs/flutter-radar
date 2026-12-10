@@ -7,8 +7,8 @@
 
 #import <XCTest/XCTest.h>
 
-#import "../../../ios/Classes/RadarFlutterBackgroundHandlerStore.h"
-#import "../../../ios/Classes/RadarFlutterEventCoordinator.h"
+#import "../../../ios/flutter_radar/Sources/flutter_radar/RadarFlutterBackgroundHandlerStore.h"
+#import "../../../ios/flutter_radar/Sources/flutter_radar/RadarFlutterEventCoordinator.h"
 
 @interface RadarFlutterTestEventSink : NSObject <RadarFlutterEventSink>
 

@@ -7,11 +7,12 @@ import { pathToFileURL } from "node:url";
 const stableVersionPattern = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 const prereleaseVersionPattern =
   /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)-([a-z]+)\.(0|[1-9]\d*)$/;
-const sha256Pattern = /^[0-9a-f]{64}$/;
 
-// The vendored iOS pins live in the download script, which checks each
-// release zip against its sha256.
-const downloadScript = "scripts/download-xcframeworks.sh";
+// The iOS pins are exact versions of the SPM packages in the plugin's
+// Package.swift. SPM checks each binary zip against the package's checksum.
+const packageSwift = "ios/flutter_radar/Package.swift";
+const iosSdkPin = /(radar-sdk-ios-spm\.git", exact: ")([^"]+)(")/;
+const iosFraudPin = /(radar-sdk-ios-fraud-spm\.git", exact: ")([^"]+)(")/;
 const androidGradle = "android/build.gradle";
 const exampleGradle = "example/android/app/build.gradle";
 
@@ -50,19 +51,19 @@ function parsePluginVersion(version) {
   }
 }
 
-function readMarker(root, file, pattern, description) {
+function readMarker(root, file, pattern, description, group = 1) {
   const match = readFileSync(path.join(root, file), "utf8").match(pattern);
   if (!match) throw new Error(`Could not read the ${description} from ${file}`);
-  parseStableVersion(match[1]);
-  return match[1];
+  parseStableVersion(match[group]);
+  return match[group];
 }
 
 function iosVersion(root) {
-  return readMarker(root, downloadScript, /^SDK_VERSION="([^"]+)"$/m, "pinned iOS SDK version");
+  return readMarker(root, packageSwift, iosSdkPin, "pinned iOS SDK version", 2);
 }
 
 function iosFraudVersion(root) {
-  return readMarker(root, downloadScript, /^FRAUD_VERSION="([^"]+)"$/m, "pinned iOS Fraud SDK version");
+  return readMarker(root, packageSwift, iosFraudPin, "pinned iOS Fraud SDK version", 2);
 }
 
 function androidVersion(root) {
@@ -131,36 +132,18 @@ function replaceVersion(filePath, pattern, replacement, expectedCount) {
   writeFileSync(filePath, source.replace(pattern, replacement));
 }
 
-function assetSha256(release, name) {
-  const digest = release.assets?.find((asset) => asset.name === name)?.digest;
-  const match = /^sha256:([0-9a-f]{64})$/.exec(digest ?? "");
-  if (!match) throw new Error(`${release.tag_name} has no ${name} sha256`);
-  return match[1];
-}
-
-// Reads the sha256 of the RadarSDK and RadarSDKMotion zips from a
-// radar-sdk-ios GitHub release.
-export function iosReleaseDigests(release) {
-  return {
-    sdk: assetSha256(release, "RadarSDK.xcframework.zip"),
-    motion: assetSha256(release, "RadarSDKMotion.xcframework.zip"),
-  };
-}
-
-function checkSha256(sha256) {
-  if (!sha256Pattern.test(sha256 ?? "")) {
-    throw new Error(`${sha256} is not a sha256 digest`);
-  }
-}
-
-export function applyIosVersion(root, version, sdkSha256, motionSha256) {
+function applyPackagePin(root, pin, version) {
   parseStableVersion(version);
-  checkSha256(sdkSha256);
-  checkSha256(motionSha256);
-  const scriptPath = path.join(root, downloadScript);
-  replaceVersion(scriptPath, /^SDK_VERSION="[^"]+"$/gm, `SDK_VERSION="${version}"`, 1);
-  replaceVersion(scriptPath, /^SDK_SHA256="[^"]+"$/gm, `SDK_SHA256="${sdkSha256}"`, 1);
-  replaceVersion(scriptPath, /^MOTION_SHA256="[^"]+"$/gm, `MOTION_SHA256="${motionSha256}"`, 1);
+  replaceVersion(
+    path.join(root, packageSwift),
+    new RegExp(pin.source, "g"),
+    `$1${version}$3`,
+    1
+  );
+}
+
+export function applyIosVersion(root, version) {
+  applyPackagePin(root, iosSdkPin, version);
 }
 
 export function applyAndroidVersion(root, version) {
@@ -221,10 +204,7 @@ function maxStableVersion(versions) {
     .at(-1);
 }
 
-const fraudAssetName = "RadarSDKFraud.xcframework.zip";
-
-// Picks the newest stable radar-sdk-ios-fraud-spm release and the sha256 of its
-// xcframework zip.
+// Picks the newest stable radar-sdk-ios-fraud-spm release.
 export function latestIosFraudRelease(releases) {
   const stable = releases.filter(
     (release) =>
@@ -235,14 +215,7 @@ export function latestIosFraudRelease(releases) {
   const version = maxStableVersion(stable.map((release) => release.tag_name));
   if (!version) throw new Error("radar-sdk-ios-fraud-spm has no stable release");
   const release = stable.find((candidate) => candidate.tag_name === version);
-  const digest = release.assets?.find(
-    (asset) => asset.name === fraudAssetName
-  )?.digest;
-  const match = /^sha256:([0-9a-f]{64})$/.exec(digest ?? "");
-  if (!match) {
-    throw new Error(`RadarSDKFraud ${version} has no ${fraudAssetName} sha256`);
-  }
-  return { version, sha256: match[1], url: release.html_url };
+  return { version, url: release.html_url };
 }
 
 // Picks the newest stable version from Maven Central's maven-metadata.xml.
@@ -303,7 +276,6 @@ export function planFraudUpdate(inputs, root) {
     ios: {
       ...ios,
       platformUpdate: inputs.iosUpdate,
-      sha256: ios.update ? iosLatest.sha256 : null,
       url: ios.update ? iosLatest.url : null,
     },
     android: {
@@ -341,12 +313,8 @@ export function describeFraudUpdate(fraudPlan) {
   ].join("\n");
 }
 
-export function applyIosFraudVersion(root, version, sha256) {
-  parseStableVersion(version);
-  checkSha256(sha256);
-  const scriptPath = path.join(root, downloadScript);
-  replaceVersion(scriptPath, /^FRAUD_VERSION="[^"]+"$/gm, `FRAUD_VERSION="${version}"`, 1);
-  replaceVersion(scriptPath, /^FRAUD_SHA256="[^"]+"$/gm, `FRAUD_SHA256="${sha256}"`, 1);
+export function applyIosFraudVersion(root, version) {
+  applyPackagePin(root, iosFraudPin, version);
 }
 
 export function applyAndroidFraudVersion(root, version) {
@@ -368,13 +336,7 @@ export function applyPluginVersion(root, version) {
     1
   );
   replaceVersion(
-    path.join(root, "ios/flutter_radar.podspec"),
-    /^(\s*s\.version\s*=\s*)'[^']+'$/gm,
-    `$1'${version}'`,
-    1
-  );
-  replaceVersion(
-    path.join(root, "ios/Classes/RadarFlutterPlugin.m"),
+    path.join(root, "ios/flutter_radar/Sources/flutter_radar/RadarFlutterPlugin.m"),
     /setObject:@"[^"]+" forKey:@"radar-xPlatformSDKVersion"/g,
     `setObject:@"${version}" forKey:@"radar-xPlatformSDKVersion"`,
     1
@@ -409,13 +371,8 @@ function main() {
   } else if (command === "changelog") {
     // Reads the Markdown bullets for the new version from stdin.
     addChangelogEntry(root, value, readFileSync(0, "utf8"));
-  } else if (command === "ios-digests") {
-    // Reads a radar-sdk-ios GitHub release JSON object from stdin.
-    process.stdout.write(JSON.stringify(iosReleaseDigests(JSON.parse(readFileSync(0, "utf8")))));
   } else if (command === "apply-ios-version") {
-    // apply-ios-version <version> <RadarSDK sha256> <RadarSDKMotion sha256> [root]
-    const [, version, sdkSha256, motionSha256, iosRoot = process.cwd()] = process.argv.slice(2);
-    applyIosVersion(iosRoot, version, sdkSha256, motionSha256);
+    applyIosVersion(root, value);
   } else if (command === "apply-android-version") {
     applyAndroidVersion(root, value);
   } else if (command === "apply-android-min-sdk") {
@@ -430,9 +387,7 @@ function main() {
     // Reads the plan-fraud output from stdin.
     process.stdout.write(`${describeFraudUpdate(JSON.parse(readFileSync(0, "utf8")))}\n`);
   } else if (command === "apply-ios-fraud-version") {
-    // apply-ios-fraud-version <version> <sha256> [root]
-    const [, version, sha256, fraudRoot = process.cwd()] = process.argv.slice(2);
-    applyIosFraudVersion(fraudRoot, version, sha256);
+    applyIosFraudVersion(root, value);
   } else if (command === "apply-android-fraud-version") {
     applyAndroidFraudVersion(root, value);
   } else if (command === "release-notes") {

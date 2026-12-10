@@ -8,7 +8,7 @@
 
 #import <XCTest/XCTest.h>
 
-#import "../../../ios/Classes/RadarFlutterBackgroundHandlerStore.h"
+#import "../../../ios/flutter_radar/Sources/flutter_radar/RadarFlutterBackgroundHandlerStore.h"
 
 @interface RadarFlutterBackgroundHandlerStoreTests : XCTestCase
 
