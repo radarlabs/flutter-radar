@@ -55,3 +55,41 @@ jobs:
       - name: Build example app
         working-directory: example
         run: flutter build apk --debug
+
+  ios:
+    name: iOS build (${{ matrix.flutter_name }})
+    # The Radar iOS SDK needs the iOS 26 SDK, which comes with Xcode 26.
+    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - flutter_name: minimum
+            flutter_version: '3.44.0'
+          - flutter_name: latest
+            flutter_version: '3.47.9'
+    defaults:
+      run:
+        working-directory: flutter_radar/example
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Flutter before 3.50 names the plugin's Swift package after the
+          # checkout folder, and SPM rejects any name other than flutter_radar.
+          path: flutter_radar
+      - run: sudo xcode-select -switch /Applications/Xcode_26.6.app
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ matrix.flutter_version }}
+          cache: true
+      - name: Build example app
+        run: flutter build ios --simulator --debug
+      - name: Run iOS unit tests
+        working-directory: flutter_radar/example/ios
+        run: |
+          set -euo pipefail
+          UDID=$(xcrun simctl list devices available --json \
+            | jq -r '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))][0].udid')
+          xcodebuild test -workspace Runner.xcworkspace -scheme Runner \
+            -destination "id=$UDID" -only-testing:RunnerTests

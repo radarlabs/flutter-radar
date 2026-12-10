@@ -37,37 +37,13 @@
 - (void)didUpdateToken:(RadarVerifiedLocationToken *)token;
 @end
 
-@interface RadarFlutterTestUser : RadarUser
+// RadarVerifiedLocationToken is a final Swift class with no public init. The
+// bridge reads it only through Objective-C messages, so a plain object works.
+@interface RadarFlutterTestToken : NSObject
 
 @property(nonatomic, strong) NSDictionary *testDictionary;
-
-@end
-
-@implementation RadarFlutterTestUser
-
-- (NSDictionary *)dictionaryValue {
-    return self.testDictionary;
-}
-
-@end
-
-@interface RadarFlutterTestEvent : RadarEvent
-
-@property(nonatomic, strong) NSDictionary *testDictionary;
-
-@end
-
-@implementation RadarFlutterTestEvent
-
-- (NSDictionary *)dictionaryValue {
-    return self.testDictionary;
-}
-
-@end
-
-@interface RadarFlutterTestToken : RadarVerifiedLocationToken
-
-@property(nonatomic, strong) NSDictionary *testDictionary;
+@property(nonatomic) RadarVerificationLevel verificationLevel;
+@property(nonatomic) RadarVerificationLevel requiredVerificationLevel;
 
 @end
 
@@ -362,8 +338,7 @@
 }
 
 - (void)testModelCallbacksRouteDurablePayloads {
-    RadarFlutterTestUser *user = [RadarFlutterTestUser new];
-    user.testDictionary = @{@"_id": @"user-id"};
+    RadarUser *user = [RadarUser new];
 
     CLLocation *location =
         [[CLLocation alloc] initWithLatitude:47.61 longitude:-122.33];
@@ -373,15 +348,14 @@
     XCTAssertEqualObjects(self.coordinator.routedMethod, @"location");
     XCTAssertEqualObjects(
         self.coordinator.routedPayload[@"user"],
-        user.testDictionary);
+        [user dictionaryValue]);
     XCTAssertEqualWithAccuracy(
         [self.coordinator.routedPayload[@"location"][@"latitude"]
             doubleValue],
         47.61,
         0.000001);
 
-    RadarFlutterTestEvent *event = [RadarFlutterTestEvent new];
-    event.testDictionary = @{@"_id": @"event-id"};
+    RadarEvent *event = [RadarEvent new];
 
     [self.plugin didReceiveEvents:@[event] user:user];
 
@@ -389,18 +363,19 @@
     XCTAssertEqualObjects(
         self.coordinator.routedPayload,
         (@{
-            @"events": @[event.testDictionary],
-            @"user": user.testDictionary,
+            @"events": @[[event dictionaryValue]],
+            @"user": [user dictionaryValue],
         }));
 
     RadarFlutterTestToken *token = [RadarFlutterTestToken new];
     token.testDictionary = @{@"token": @"signed-token"};
+    token.verificationLevel = RadarVerificationLevelPrecise;
 
-    [self.plugin didUpdateToken:token];
+    [self.plugin didUpdateToken:(RadarVerifiedLocationToken *)token];
 
     XCTAssertEqualObjects(self.coordinator.routedMethod, @"token");
-    // The bridge adds the token's verificationLevel, which defaults to
-    // precise, and leaves out an unknown requiredVerificationLevel.
+    // The bridge adds the token's verificationLevel and leaves out an unknown
+    // requiredVerificationLevel.
     XCTAssertEqualObjects(
         self.coordinator.routedPayload,
         (@{@"token": @{@"token": @"signed-token", @"verificationLevel": @"precise"}}));
