@@ -16,12 +16,8 @@ jobs:
         include:
           - flutter_name: minimum
             flutter_version: '3.44.0'
-          # Pinned to the last stable release before 3.50. Flutter 3.50 requires
-          # Gradle 9.3.1, AGP 9.1.1, and Kotlin 2.4.10 (the example is on 8.14,
-          # 8.11.1, and 2.2.20) and deprecates package:flutter/material.dart,
-          # which flutter analyze reports. Unpin after the AGP 9 upgrade.
           - flutter_name: latest
-            flutter_version: '3.47.9'
+            flutter_version: '3.50.2'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -67,15 +63,15 @@ jobs:
           - flutter_name: minimum
             flutter_version: '3.44.0'
           - flutter_name: latest
-            flutter_version: '3.47.9'
+            flutter_version: '3.50.2'
     defaults:
       run:
         working-directory: flutter_radar/example
     steps:
       - uses: actions/checkout@v4
         with:
-          # Flutter before 3.50 names the plugin's Swift package after the
-          # checkout folder, and SPM rejects any name other than flutter_radar.
+          # Flutter before 3.50 (the minimum job) names the plugin's Swift package
+          # after the checkout folder, and SPM rejects any name other than flutter_radar.
           path: flutter_radar
       - run: sudo xcode-select -switch /Applications/Xcode_26.6.app
       - uses: subosito/flutter-action@v2

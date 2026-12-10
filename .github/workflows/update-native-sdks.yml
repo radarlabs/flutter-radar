@@ -55,9 +55,8 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          # Matches the latest job in build.yml. Flutter 3.50 needs AGP 9 and
-          # Gradle 9.3.1, which the example app is not on yet.
-          flutter-version: '3.47.9'
+          # Matches the latest jobs in build.yml.
+          flutter-version: '3.50.2'
           channel: stable
           cache: true
 
@@ -405,11 +404,7 @@ jobs:
           flutter test || status=1
           (cd example/android && ./gradlew :flutter_radar:testDebugUnitTest) || status=1
           (cd example && flutter build apk --debug) || status=1
-          # shortcut: Flutter before 3.50 names the plugin's Swift package after the
-          # checkout folder (flutter-radar), and SPM rejects that name. Build a copy
-          # in a flutter_radar folder; drop the copy when this workflow is on 3.50+.
-          rsync -a --exclude .git --exclude build --exclude .dart_tool ./ "$RUNNER_TEMP/flutter_radar/"
-          (cd "$RUNNER_TEMP/flutter_radar/example" && flutter build ios --debug --no-codesign) || status=1
+          (cd example && flutter build ios --debug --no-codesign) || status=1
           git checkout -- .
           git clean -fdq
           git reset --quiet
