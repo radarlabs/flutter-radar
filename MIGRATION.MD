@@ -1,5 +1,22 @@
 # Migration guides
 
+## Swift Package Manager on iOS (5.0.0)
+
+The plugin gets the Radar iOS SDK (`RadarSDK`, `RadarSDKMotion`, and `RadarSDKFraud`) through Swift Package Manager (SPM). It no longer has a CocoaPods podspec. Android does not change.
+
+1. Use Flutter `3.44.8` or later. Run `flutter --version` to see your version, and `flutter upgrade` to update.
+2. Make sure that SPM is on. It is on by default from Flutter `3.44.0`. If you turned it off, remove this from your app's `pubspec.yaml`:
+
+   ```yaml
+   flutter:
+     config:
+       enable-swift-package-manager: false
+   ```
+
+   If you turned it off for all projects, run `flutter config --enable-swift-package-manager`.
+3. Run `flutter build ios` or `flutter run`. Flutter adds SPM to your Xcode project the first time.
+4. If your `Podfile` adds a `RadarSDK` pod for the plugin, remove that line. The plugin includes the Radar iOS SDK. Keep the `Podfile` if other plugins in your app still use CocoaPods.
+
 ## Map-based API to typed models (4.0.0)
 
 Every method that took or returned a `Map` now uses typed models, and enum-like `String` arguments are now Dart enums.
