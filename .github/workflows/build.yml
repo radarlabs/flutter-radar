@@ -14,6 +14,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # Keep in sync with the flutter minimum in pubspec.yaml.
           - flutter_name: minimum
             flutter_version: '3.44.0'
           - flutter_name: latest
@@ -60,6 +61,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # Keep in sync with the flutter minimum in pubspec.yaml.
           - flutter_name: minimum
             flutter_version: '3.44.0'
           - flutter_name: latest
