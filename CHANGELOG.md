@@ -1,3 +1,9 @@
+# 5.0.0
+
+- **Breaking (iOS):** Removes CocoaPods support. The plugin now gets the Radar iOS SDK through Swift Package Manager, which is on by default from Flutter `3.44.0`. Apps that turned off Swift Package Manager must turn it on. See the [migration guide](https://github.com/radarlabs/flutter-radar/blob/master/MIGRATION.MD).
+- **Breaking:** Raises the minimum supported Flutter version to `3.44.8`, the first Flutter `3.44` release that builds iOS apps with Xcode 27.
+- Updates Radar Android SDK to version `5.1.0` and Radar iOS SDK to version `4.1.0`.
+
 # 4.1.0
 
 - Adds `verificationLevel` to `Radar.trackVerified()`. With `verificationLevel` set to `RadarVerificationLevel.ip`, the SDK uses the device location when the app has location permission, and runs an IP-only check without a permission prompt when it does not. See the [docs](https://docs.radar.com/geofencing/fraud).
