@@ -30,3 +30,6 @@ Runner/GeneratedPluginRegistrant.*
 !default.mode2v3
 !default.pbxuser
 !default.perspectivev3
+
+# The plugin pins exact SPM versions, so a resolved file only goes stale.
+**/xcshareddata/swiftpm/

@@ -1,6 +1,6 @@
 name: Prepare native SDK update
 
-# Moves the vendored iOS SDK and the pinned Android SDK to their latest stable
+# Moves the pinned iOS SDK (SPM) and the pinned Android SDK to their latest stable
 # releases together, so the API port checks parity against current SDKs on both
 # platforms. The release events from the SDK repos only trigger a run; the
 # versions always come from each repo's latest release. Each updated platform's
@@ -55,9 +55,8 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          # Matches the latest job in build.yml. Flutter 3.50 needs AGP 9 and
-          # Gradle 9.3.1, which the example app is not on yet.
-          flutter-version: '3.47.9'
+          # Matches the latest jobs in build.yml.
+          flutter-version: '3.50.2'
           channel: stable
           cache: true
 
@@ -79,11 +78,6 @@ jobs:
 
           IOS_UPDATE=$(jq -r '.ios.update' <<< "$PLAN")
           ANDROID_UPDATE=$(jq -r '.android.update' <<< "$PLAN")
-          IOS_DIGESTS='{}'
-          if [ "$IOS_UPDATE" = true ]; then
-            # The vendored iOS frameworks are this release's prebuilt zips.
-            IOS_DIGESTS=$(node scripts/native-sdk-sync.mjs ios-digests <<< "$IOS_RELEASE")
-          fi
 
           # Each file is empty when that platform is not updated.
           gh api --paginate --slurp repos/radarlabs/radar-sdk-ios/releases \
@@ -129,8 +123,6 @@ jobs:
             echo "old_ios=$(jq -r '.ios.current' <<< "$PLAN")"
             echo "target_ios=$TARGET_IOS"
             echo "ios_update=$IOS_UPDATE"
-            echo "ios_sdk_sha256=$(jq -r '.sdk // ""' <<< "$IOS_DIGESTS")"
-            echo "ios_motion_sha256=$(jq -r '.motion // ""' <<< "$IOS_DIGESTS")"
             echo "ios_release_url=$(jq -r '.html_url' <<< "$IOS_RELEASE")"
             echo "old_android=$(jq -r '.android.current' <<< "$PLAN")"
             echo "target_android=$TARGET_ANDROID"
@@ -140,7 +132,6 @@ jobs:
             echo "old_ios_fraud=$(jq -r '.ios.current' <<< "$FRAUD_PLAN")"
             echo "target_ios_fraud=$(jq -r '.ios.target' <<< "$FRAUD_PLAN")"
             echo "ios_fraud_update=$(jq -r '.ios.update' <<< "$FRAUD_PLAN")"
-            echo "ios_fraud_sha256=$(jq -r '.ios.sha256 // ""' <<< "$FRAUD_PLAN")"
             echo "old_android_fraud=$(jq -r '.android.current' <<< "$FRAUD_PLAN")"
             echo "target_android_fraud=$(jq -r '.android.target' <<< "$FRAUD_PLAN")"
             echo "android_fraud_update=$(jq -r '.android.update' <<< "$FRAUD_PLAN")"
@@ -170,14 +161,11 @@ jobs:
           OLD_IOS: ${{ steps.release.outputs.old_ios }}
           TARGET_IOS: ${{ steps.release.outputs.target_ios }}
           IOS_UPDATE: ${{ steps.release.outputs.ios_update }}
-          IOS_SDK_SHA256: ${{ steps.release.outputs.ios_sdk_sha256 }}
-          IOS_MOTION_SHA256: ${{ steps.release.outputs.ios_motion_sha256 }}
           OLD_ANDROID: ${{ steps.release.outputs.old_android }}
           TARGET_ANDROID: ${{ steps.release.outputs.target_android }}
           ANDROID_UPDATE: ${{ steps.release.outputs.android_update }}
           TARGET_IOS_FRAUD: ${{ steps.release.outputs.target_ios_fraud }}
           IOS_FRAUD_UPDATE: ${{ steps.release.outputs.ios_fraud_update }}
-          IOS_FRAUD_SHA256: ${{ steps.release.outputs.ios_fraud_sha256 }}
           TARGET_ANDROID_FRAUD: ${{ steps.release.outputs.target_android_fraud }}
           ANDROID_FRAUD_UPDATE: ${{ steps.release.outputs.android_fraud_update }}
         run: |
@@ -198,12 +186,10 @@ jobs:
             node scripts/native-sdk-sync.mjs apply-android-fraud-version "$TARGET_ANDROID_FRAUD" "$GITHUB_WORKSPACE"
           fi
           if [ "$IOS_UPDATE" = true ]; then
-            node scripts/native-sdk-sync.mjs apply-ios-version "$TARGET_IOS" "$IOS_SDK_SHA256" "$IOS_MOTION_SHA256" "$GITHUB_WORKSPACE"
+            node scripts/native-sdk-sync.mjs apply-ios-version "$TARGET_IOS" "$GITHUB_WORKSPACE"
             if [ "$IOS_FRAUD_UPDATE" = true ]; then
-              node scripts/native-sdk-sync.mjs apply-ios-fraud-version "$TARGET_IOS_FRAUD" "$IOS_FRAUD_SHA256" "$GITHUB_WORKSPACE"
+              node scripts/native-sdk-sync.mjs apply-ios-fraud-version "$TARGET_IOS_FRAUD" "$GITHUB_WORKSPACE"
             fi
-            # Downloads the pinned zips and checks each sha256.
-            scripts/download-xcframeworks.sh
           fi
           # Claude adds the ported APIs under this section.
           {
@@ -221,19 +207,34 @@ jobs:
       - name: Collect native API changes
         if: steps.release.outputs.status == 'update'
         env:
+          OLD_IOS: ${{ steps.release.outputs.old_ios }}
+          TARGET_IOS: ${{ steps.release.outputs.target_ios }}
+          IOS_UPDATE: ${{ steps.release.outputs.ios_update }}
           OLD_ANDROID: ${{ steps.release.outputs.old_android }}
           TARGET_ANDROID: ${{ steps.release.outputs.target_android }}
         run: |
           set -euo pipefail
           # The release notes were collected while resolving the releases.
           CHANGES="$SYNC_ROOT/api-changes"
-          # Diff the vendored framework's public interface, which is exactly what
-          # RadarFlutterPlugin.m can call. Intent-to-add makes new headers show up.
-          HEADERS=ios/Frameworks/RadarSDK.xcframework/ios-arm64/RadarSDK.framework/Headers
-          git add --intent-to-add "$HEADERS"
-          git diff -- "$HEADERS" ":(exclude)$HEADERS/RadarSDK-Swift.h" > "$CHANGES/objc-headers.diff"
-          git diff -- "$HEADERS/RadarSDK-Swift.h" > "$CHANGES/swift-header.diff"
-          git reset --quiet -- "$HEADERS"
+          : > "$CHANGES/objc-headers.diff"
+          : > "$CHANGES/swift-header.diff"
+          if [ "$IOS_UPDATE" = true ]; then
+            # Diff the release frameworks' public interface, which is exactly what
+            # RadarFlutterPlugin.m can call. SPM gets the same zips.
+            for version in "$OLD_IOS" "$TARGET_IOS"; do
+              curl -fsSL -o "$SYNC_ROOT/RadarSDK-$version.zip" \
+                "https://github.com/radarlabs/radar-sdk-ios/releases/download/$version/RadarSDK.xcframework.zip"
+              unzip -q "$SYNC_ROOT/RadarSDK-$version.zip" -d "$SYNC_ROOT/headers-$version"
+            done
+            OLD_HEADERS="$SYNC_ROOT/headers-$OLD_IOS/RadarSDK.xcframework/ios-arm64/RadarSDK.framework/Headers"
+            NEW_HEADERS="$SYNC_ROOT/headers-$TARGET_IOS/RadarSDK.xcframework/ios-arm64/RadarSDK.framework/Headers"
+            mv "$OLD_HEADERS/RadarSDK-Swift.h" "$SYNC_ROOT/RadarSDK-Swift-old.h"
+            mv "$NEW_HEADERS/RadarSDK-Swift.h" "$SYNC_ROOT/RadarSDK-Swift-new.h"
+            # git diff --no-index exits 1 when the files differ.
+            git diff --no-index -- "$OLD_HEADERS" "$NEW_HEADERS" > "$CHANGES/objc-headers.diff" || [ $? -eq 1 ]
+            git diff --no-index -- "$SYNC_ROOT/RadarSDK-Swift-old.h" "$SYNC_ROOT/RadarSDK-Swift-new.h" \
+              > "$CHANGES/swift-header.diff" || [ $? -eq 1 ]
+          fi
           # Android ships no headers; its public API is Radar.kt and the models.
           git -C "$SYNC_ROOT/upstream-android" diff "$OLD_ANDROID" "$TARGET_ANDROID" -- \
             sdk/src/main/java/io/radar/sdk/Radar.kt \
@@ -276,7 +277,7 @@ jobs:
             them before exploring anything else:
             - ios-release-notes.md and android-release-notes.md: customer-facing notes for every
               release in each range.
-            - objc-headers.diff: changes to the vendored iOS framework's Objective-C headers.
+            - objc-headers.diff: changes to the iOS release framework's Objective-C headers.
             - swift-header.diff: changes to the generated RadarSDK-Swift.h. Most of it is internal
               Objective-C to Swift migration that keeps the same API; look only for new methods,
               properties, and enum cases.
@@ -291,7 +292,7 @@ jobs:
 
             A native major version can remove or change methods the plugin already calls. Before
             porting anything, make the existing bridge compile against the new SDKs: fix every
-            call in ios/Classes and android/src/main whose native signature changed or was removed,
+            call in ios/flutter_radar/Sources and android/src/main whose native signature changed or was removed,
             keeping the Dart API the same where you can. When a Dart API can no longer work, keep
             it, return an error from the platform side, and list it under "Breaking changes" in
             the summary. Do not remove or rename existing Dart APIs.
@@ -312,7 +313,7 @@ jobs:
             Follow `setProduct` and `getProduct` as the pattern; `git grep -n setProduct` shows
             every layer:
             1. lib/flutter_radar.dart: a static method that calls `_channel.invokeMethod`.
-            2. ios/Classes/RadarFlutterPlugin.m: the `handleMethodCall` branch and a method
+            2. ios/flutter_radar/Sources/flutter_radar/RadarFlutterPlugin.m: the `handleMethodCall` branch and a method
                calling the iOS SDK. Convert `NSNull` arguments to nil as the neighbors do.
             3. android/src/main/java/io/radar/flutter/RadarFlutterPlugin.java: the `switch` case
                and a method calling the Android SDK.
@@ -349,7 +350,7 @@ jobs:
 
             ## Rules
 
-            Do not change the plugin version, vendored frameworks, gradle pins, minSdk, Fraud SDK pins,
+            Do not change the plugin version, SPM pins, gradle pins, minSdk, Fraud SDK pins,
             pubspec.lock, workflow files, or scripts. Do not commit, push, create a pull request,
             or use GitHub write operations.
 
@@ -426,7 +427,7 @@ jobs:
           set -euo pipefail
           {
             if [ "$IOS_UPDATE" = true ]; then
-              echo "- Updates the vendored Radar iOS SDK from \`$OLD_IOS\` to [\`$TARGET_IOS\`]($IOS_RELEASE_URL)."
+              echo "- Updates the Radar iOS SDK from \`$OLD_IOS\` to [\`$TARGET_IOS\`]($IOS_RELEASE_URL)."
             else
               echo "- Radar iOS SDK stays at \`$OLD_IOS\` (latest stable release)."
             fi

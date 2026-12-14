@@ -14,7 +14,6 @@ import {
   applyPluginVersion,
   compareStableVersions,
   describeFraudUpdate,
-  iosReleaseDigests,
   latestIosFraudRelease,
   latestMavenVersion,
   nextPluginVersion,
@@ -25,18 +24,11 @@ import {
   upstreamAndroidMinSdk,
 } from "../native-sdk-sync.mjs";
 
-const OLD_SHA = "a".repeat(64);
-const SDK_SHA = "d".repeat(64);
-const MOTION_SHA = "e".repeat(64);
+const PACKAGE_SWIFT = "ios/flutter_radar/Package.swift";
+const PLUGIN_M = "ios/flutter_radar/Sources/flutter_radar/RadarFlutterPlugin.m";
 
-function downloadScript({
-  sdk = "3.40.0",
-  sdkSha = OLD_SHA,
-  motionSha = OLD_SHA,
-  fraud = "1.2.0",
-  fraudSha = OLD_SHA,
-} = {}) {
-  return `#!/bin/bash\nSDK_VERSION="${sdk}"\nSDK_SHA256="${sdkSha}"\nMOTION_SHA256="${motionSha}"\nFRAUD_VERSION="${fraud}"\nFRAUD_SHA256="${fraudSha}"\nfetch "RadarSDK" "\${SDK_VERSION}"\n`;
+function packageSwift({ sdk = "3.40.0", fraud = "1.2.0" } = {}) {
+  return `dependencies: [\n    .package(url: "https://github.com/radarlabs/radar-sdk-ios-spm.git", exact: "${sdk}"),\n    .package(url: "https://github.com/radarlabs/radar-sdk-ios-fraud-spm.git", exact: "${fraud}")\n]\n`;
 }
 
 function pluginGradle(sdk = "3.35.0", fraud = "1.2.0") {
@@ -46,8 +38,7 @@ function pluginGradle(sdk = "3.35.0", fraud = "1.2.0") {
 function fixtureRoot(version = "4.0.0-beta.3") {
   const root = mkdtempSync(path.join(tmpdir(), "native-sdk-sync-test-"));
   for (const directory of [
-    "scripts",
-    "ios/Classes",
+    "ios/flutter_radar/Sources/flutter_radar",
     "android/src/main/java/io/radar/flutter",
     "example/android/app",
   ]) {
@@ -58,18 +49,14 @@ function fixtureRoot(version = "4.0.0-beta.3") {
     `name: flutter_radar\nversion: ${version}\nenvironment:\n  sdk: '>=3.0.0 <4.0.0'\n`
   );
   writeFileSync(
-    path.join(root, "ios/flutter_radar.podspec"),
-    `Pod::Spec.new do |s|\n  s.name             = 'flutter_radar'\n  s.version          = '${version}'\nend\n`
-  );
-  writeFileSync(
-    path.join(root, "ios/Classes/RadarFlutterPlugin.m"),
+    path.join(root, PLUGIN_M),
     `[[NSUserDefaults standardUserDefaults] setObject:@"${version}" forKey:@"radar-xPlatformSDKVersion"];\n`
   );
   writeFileSync(
     path.join(root, "android/src/main/java/io/radar/flutter/RadarFlutterPlugin.java"),
     `editor.putString("x_platform_sdk_version", "${version}");\n`
   );
-  writeFileSync(path.join(root, "scripts/download-xcframeworks.sh"), downloadScript());
+  writeFileSync(path.join(root, PACKAGE_SWIFT), packageSwift());
   writeFileSync(path.join(root, "android/build.gradle"), pluginGradle());
   writeFileSync(
     path.join(root, "example/android/app/build.gradle"),
@@ -99,7 +86,7 @@ test("bumps the plugin minor version, or the prerelease number of a beta", () =>
   assert.throws(() => nextPluginVersion("4.0.0-beta"), /not a stable/);
 });
 
-test("plans updates for each platform from the vendored pins", () => {
+test("plans updates for each platform from the pinned versions", () => {
   const root = fixtureRoot();
 
   const both = planUpdate("3.41.0", "3.38.0", root);
@@ -187,38 +174,18 @@ test("fails when the example app's minSdkVersion is not a known form", () => {
   assert.throws(() => applyAndroidMinSdk(root, 23), /Could not read minSdkVersion/);
 });
 
-test("reads the RadarSDK and RadarSDKMotion zip digests from an iOS release", () => {
-  const release = {
-    tag_name: "3.45.0",
-    assets: [
-      { name: "RadarSDK.xcframework.zip", digest: `sha256:${SDK_SHA}` },
-      { name: "RadarSDKIndoors.xcframework.zip", digest: `sha256:${OLD_SHA}` },
-      { name: "RadarSDKMotion.xcframework.zip", digest: `sha256:${MOTION_SHA}` },
-    ],
-  };
-  assert.deepEqual(iosReleaseDigests(release), { sdk: SDK_SHA, motion: MOTION_SHA });
-  assert.throws(
-    () => iosReleaseDigests({ tag_name: "3.45.0", assets: release.assets.slice(0, 2) }),
-    /3.45.0 has no RadarSDKMotion.xcframework.zip sha256/
-  );
-});
-
-test("updates the iOS SDK download pins", () => {
+test("updates the iOS SDK package pin without touching the Fraud pin", () => {
   const root = fixtureRoot();
-  applyIosVersion(root, "3.45.0", SDK_SHA, MOTION_SHA);
-  assert.equal(
-    read(root, "scripts/download-xcframeworks.sh"),
-    downloadScript({ sdk: "3.45.0", sdkSha: SDK_SHA, motionSha: MOTION_SHA })
-  );
-  assert.throws(() => applyIosVersion(root, "3.46.0", "abc", MOTION_SHA), /not a sha256/);
+  applyIosVersion(root, "3.45.0");
+  assert.equal(read(root, PACKAGE_SWIFT), packageSwift({ sdk: "3.45.0" }));
+  assert.throws(() => applyIosVersion(root, "3.46.0-beta.1"), /not a stable semantic version/);
 });
 
 test("updates every plugin version marker", () => {
   const root = fixtureRoot();
   applyPluginVersion(root, "4.0.0-beta.4");
   assert.match(read(root, "pubspec.yaml"), /^version: 4\.0\.0-beta\.4$/m);
-  assert.match(read(root, "ios/flutter_radar.podspec"), /^  s\.version          = '4\.0\.0-beta\.4'$/m);
-  assert.match(read(root, "ios/Classes/RadarFlutterPlugin.m"), /setObject:@"4\.0\.0-beta\.4"/);
+  assert.match(read(root, PLUGIN_M), /setObject:@"4\.0\.0-beta\.4"/);
   assert.match(
     read(root, "android/src/main/java/io/radar/flutter/RadarFlutterPlugin.java"),
     /"x_platform_sdk_version", "4\.0\.0-beta\.4"/
@@ -236,10 +203,10 @@ test("adds a CHANGELOG section above the existing ones", () => {
   assert.throws(() => addChangelogEntry(root, "4.0.0-beta.4", "- Again."), /already has/);
 });
 
-test("collects stable release notes after the vendored version", () => {
+test("collects stable release notes after the pinned version", () => {
   const releases = [
     { tag_name: "3.42.0", body: "Adds setExpectedAddress." },
-    { tag_name: "3.38.0", body: "Already vendored." },
+    { tag_name: "3.38.0", body: "Already pinned." },
     { tag_name: "3.43.0", body: "Newer than target." },
     { tag_name: "3.40.0-beta.1", body: "Prerelease tag.", prerelease: true },
     { tag_name: "3.39.0", body: "Draft.", draft: true },
@@ -251,37 +218,28 @@ test("collects stable release notes after the vendored version", () => {
   );
 });
 
-const FRAUD_SHA = "b".repeat(64);
-
 const IOS_FRAUD_RELEASES = [
   {
     tag_name: "1.5.0",
     html_url: "https://example.test/1.5.0",
-    assets: [{ name: "RadarSDKFraud.xcframework.zip", digest: `sha256:${"c".repeat(64)}` }],
   },
   {
     tag_name: "1.6.0",
     html_url: "https://example.test/1.6.0",
-    assets: [{ name: "RadarSDKFraud.xcframework.zip", digest: `sha256:${FRAUD_SHA}` }],
   },
-  { tag_name: "1.7.0-beta.1", prerelease: true, assets: [] },
-  { tag_name: "1.8.0", draft: true, assets: [] },
+  { tag_name: "1.7.0-beta.1", prerelease: true },
+  { tag_name: "1.8.0", draft: true },
 ];
 
 const MAVEN_METADATA = `<metadata><versioning><latest>1.3.0</latest><versions>
 <version>initial-setup</version><version>1.2.0</version><version>1.3.0</version>
 <version>1.4.0-beta.1</version></versions></versioning></metadata>`;
 
-test("picks the latest stable iOS Fraud release and its zip sha256", () => {
+test("picks the latest stable iOS Fraud release", () => {
   assert.deepEqual(latestIosFraudRelease(IOS_FRAUD_RELEASES), {
     version: "1.6.0",
-    sha256: FRAUD_SHA,
     url: "https://example.test/1.6.0",
   });
-  assert.throws(
-    () => latestIosFraudRelease([{ tag_name: "1.6.0", assets: [] }]),
-    /no RadarSDKFraud.xcframework.zip sha256/
-  );
   assert.throws(() => latestIosFraudRelease([]), /no stable release/);
 });
 
@@ -325,7 +283,6 @@ test("plans Fraud SDK updates for updated platforms", () => {
       update: true,
       required: "1.6.0",
       platformUpdate: true,
-      sha256: FRAUD_SHA,
       url: "https://example.test/1.6.0",
     },
     android: {
@@ -352,7 +309,6 @@ test("leaves Fraud SDKs alone when their platform is not updated or current", ()
   );
   assert.equal(notUpdated.ios.update, false);
   assert.equal(notUpdated.ios.target, "1.2.0");
-  assert.equal(notUpdated.ios.sha256, null);
   assert.equal(notUpdated.android.update, false);
   assert.equal(
     describeFraudUpdate(notUpdated),
@@ -386,14 +342,10 @@ test("fails when release notes require an unreleased Fraud SDK", () => {
   );
 });
 
-test("updates the iOS Fraud download pin", () => {
+test("updates the iOS Fraud package pin without touching the SDK pin", () => {
   const root = fixtureRoot();
-  applyIosFraudVersion(root, "1.6.0", FRAUD_SHA);
-  assert.equal(
-    read(root, "scripts/download-xcframeworks.sh"),
-    downloadScript({ fraud: "1.6.0", fraudSha: FRAUD_SHA })
-  );
-  assert.throws(() => applyIosFraudVersion(root, "1.6.0", "abc"), /not a sha256/);
+  applyIosFraudVersion(root, "1.6.0");
+  assert.equal(read(root, PACKAGE_SWIFT), packageSwift({ fraud: "1.6.0" }));
 });
 
 test("updates the Android Fraud SDK pin without touching the SDK pin", () => {

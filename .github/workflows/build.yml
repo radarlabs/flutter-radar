@@ -14,14 +14,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          # Keep in sync with the flutter minimum in pubspec.yaml.
           - flutter_name: minimum
-            flutter_version: '3.29.0'
-          # Pinned to the last stable release before 3.50. Flutter 3.50 requires
-          # Gradle 9.3.1, AGP 9.1.1, and Kotlin 2.4.10 (the example is on 8.14,
-          # 8.11.1, and 2.2.20) and deprecates package:flutter/material.dart,
-          # which flutter analyze reports. Unpin after the AGP 9 upgrade.
+            flutter_version: '3.44.8'
           - flutter_name: latest
-            flutter_version: '3.47.9'
+            flutter_version: '3.50.2'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -55,3 +52,48 @@ jobs:
       - name: Build example app
         working-directory: example
         run: flutter build apk --debug
+
+  ios:
+    name: iOS build (${{ matrix.flutter.name }}, Xcode ${{ matrix.xcode.version }})
+    # The Radar iOS SDK needs the iOS 26 SDK or later. Customers build with
+    # Xcode 26 and Xcode 27, so we test both.
+    runs-on: ${{ matrix.xcode.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        flutter:
+          # Keep in sync with the flutter minimum in pubspec.yaml.
+          - name: minimum
+            version: '3.44.8'
+          - name: latest
+            version: '3.50.2'
+        xcode:
+          - version: '26.6'
+            runner: macos-26
+          - version: '27.2'
+            runner: xcode-27
+    defaults:
+      run:
+        working-directory: flutter_radar/example
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Flutter before 3.50 (the minimum job) names the plugin's Swift package
+          # after the checkout folder, and SPM rejects any name other than flutter_radar.
+          path: flutter_radar
+      - run: sudo xcode-select -switch /Applications/Xcode_${{ matrix.xcode.version }}.app
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ matrix.flutter.version }}
+          cache: true
+      - name: Build example app
+        run: flutter build ios --simulator --debug
+      - name: Run iOS unit tests
+        working-directory: flutter_radar/example/ios
+        run: |
+          set -euo pipefail
+          UDID=$(xcrun simctl list devices available --json \
+            | jq -r '[.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | startswith("iPhone"))][0].udid')
+          xcodebuild test -workspace Runner.xcworkspace -scheme Runner \
+            -destination "id=$UDID" -only-testing:RunnerTests
