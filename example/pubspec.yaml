@@ -8,7 +8,7 @@ version: 1.0.0+1
 environment:
   sdk: '>=3.7.0 <4.0.0'
   # Same minimum as the plugin. See ../pubspec.yaml.
-  flutter: '>=3.44.0'
+  flutter: '>=3.44.8'
 
 dependencies:
   flutter:

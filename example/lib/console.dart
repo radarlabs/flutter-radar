@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
-// material_ui, the replacement, needs Flutter 3.47+; the example also builds on 3.44.0.
+// material_ui, the replacement, needs Flutter 3.47+; the example also builds on 3.44.8.
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

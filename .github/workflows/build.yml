@@ -16,7 +16,7 @@ jobs:
         include:
           # Keep in sync with the flutter minimum in pubspec.yaml.
           - flutter_name: minimum
-            flutter_version: '3.44.0'
+            flutter_version: '3.44.8'
           - flutter_name: latest
             flutter_version: '3.50.2'
     steps:
@@ -54,18 +54,24 @@ jobs:
         run: flutter build apk --debug
 
   ios:
-    name: iOS build (${{ matrix.flutter_name }})
-    # The Radar iOS SDK needs the iOS 26 SDK, which comes with Xcode 26.
-    runs-on: macos-26
+    name: iOS build (${{ matrix.flutter.name }}, Xcode ${{ matrix.xcode.version }})
+    # The Radar iOS SDK needs the iOS 26 SDK or later. Customers build with
+    # Xcode 26 and Xcode 27, so we test both.
+    runs-on: ${{ matrix.xcode.runner }}
     strategy:
       fail-fast: false
       matrix:
-        include:
+        flutter:
           # Keep in sync with the flutter minimum in pubspec.yaml.
-          - flutter_name: minimum
-            flutter_version: '3.44.0'
-          - flutter_name: latest
-            flutter_version: '3.50.2'
+          - name: minimum
+            version: '3.44.8'
+          - name: latest
+            version: '3.50.2'
+        xcode:
+          - version: '26.6'
+            runner: macos-26
+          - version: '27.2'
+            runner: xcode-27
     defaults:
       run:
         working-directory: flutter_radar/example
@@ -75,11 +81,11 @@ jobs:
           # Flutter before 3.50 (the minimum job) names the plugin's Swift package
           # after the checkout folder, and SPM rejects any name other than flutter_radar.
           path: flutter_radar
-      - run: sudo xcode-select -switch /Applications/Xcode_26.6.app
+      - run: sudo xcode-select -switch /Applications/Xcode_${{ matrix.xcode.version }}.app
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
-          flutter-version: ${{ matrix.flutter_version }}
+          flutter-version: ${{ matrix.flutter.version }}
           cache: true
       - name: Build example app
         run: flutter build ios --simulator --debug

@@ -5,9 +5,10 @@ homepage: https://github.com/radarlabs/flutter-radar
 
 environment:
   sdk: '>=3.7.0 <4.0.0'
-  # 3.44.0 is the first stable release with SPM on by default. We keep it as the
-  # minimum because 3.50 forces AGP 9 on apps. build.yml tests both versions.
-  flutter: '>=3.44.0'
+  # SPM is on by default from Flutter 3.44.0, and 3.44.8 is the first 3.44 release
+  # that builds iOS with Xcode 27. We do not require 3.50, because 3.50 forces AGP 9
+  # on apps. build.yml tests both versions.
+  flutter: '>=3.44.8'
 
 dependencies:
   flutter:
