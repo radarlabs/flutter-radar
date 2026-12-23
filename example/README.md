@@ -39,7 +39,7 @@ covered.
 #### Project setup
 
 Most tests pass on any project. These need a project setting, a plan or a
-fixture. If you can't change a setting or plan yourself, ask Radar to.
+fixture.
 
 | Requirement | Needed by | Without it |
 | -- | -- | -- |
@@ -51,15 +51,15 @@ fixture. If you can't change a setting or plan yourself, ask Radar to.
 | No remote tracking options | `startTracking` test `with every option changed` | Skipped: remote options replace the ones the test sets |
 | Two geofences (see below) | Geofence event, geofence filter and trip destination tests | Skipped |
 
-A changed setting can take a few minutes to reach the API.
+For the geofences, create two circle geofences in Manhattan, each with a 100
+meter radius, the tag `e2e-test` and its own `externalId`. For example:
 
-For the geofences, create two circle geofences:
+- Washington Square Park: 40.7308, -73.9973
+- Madison Square Park: 40.7423, -73.9880
 
-- tagged `e2e-test`, or another tag set in `RADAR_E2E_GEOFENCE_TAG`
-- with distinct `externalId`s
-- with centers within 10 km of the test location (40.7342, -73.9911), but at
-  least a few hundred meters from it and from each other, so the tests can
-  track outside and inside each one
+Other places work too, as long as the centers are within 10 km of the test
+location (40.7342, -73.9911, near Union Square) and at least 500 meters from it
+and from each other. To use a different tag, set `RADAR_E2E_GEOFENCE_TAG`.
 
 When a new test depends on a project setting, add it to the table.
 

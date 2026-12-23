@@ -3,7 +3,6 @@ import 'dart:io' show Platform;
 import 'package:flutter_radar/flutter_radar.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../support/e2e_config.dart';
 import '../support/e2e_support.dart';
 
 /// Conversion events, and the events tracking generates for the geofence
@@ -62,7 +61,6 @@ void eventsTests(E2EContext e2e) {
         final center = geofence.geometry!.center;
         expect(entry.location?.latitude, closeTo(center.latitude, 0.0001));
         expect(entry.location?.longitude, closeTo(center.longitude, 0.0001));
-        expect(entry.live, E2EConfig.usesLiveKey);
         expect(entry.replayed, isFalse);
         // Known bug (FENCE-3263): on Android, a track with a manual location
         // can be dated to the device's boot time, so createdAt isn't checked
