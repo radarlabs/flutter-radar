@@ -34,7 +34,10 @@ covered.
 3. To run the verified tracking tests, set `RADAR_E2E_VERIFIED=true`. The hosts
    must be production: the bundled fraud SDK can't yet override its payload
    encryption key for other servers.
-4. Boot an iOS simulator or Android emulator.
+4. For iOS, use Flutter 3.50 or later, or clone the repo into a folder named
+   `flutter_radar`. Older versions name the plugin's Swift package after the
+   folder, and the build fails.
+5. Boot an iOS simulator or Android emulator.
 
 #### Project setup
 
