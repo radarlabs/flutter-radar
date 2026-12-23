@@ -83,9 +83,10 @@ only the tests that need device location are skipped.
 ### Running from VS Code
 
 With the repo root open in VS Code, the Run and Debug links in
-`radar_e2e_test.dart` run the whole suite. The tests themselves are in
-`integration_test/groups`, whose files can't run on their own; to run some of
-them, use `scripts/e2e.sh` with `--plain-name`. `.vscode/launch.json` adds
+`radar_e2e_test.dart` run the whole suite. The tests are in
+`integration_test/groups`, but run through `radar_e2e_test.dart`, which has the
+`main()` and the shared setup. To run or debug one test, run the suite once,
+then pick the test in VS Code's Test view. `.vscode/launch.json` adds
 `--dart-define-from-file=example/.env.e2e` and `--no-uninstall` to tests under
 `example/integration_test`. Run `scripts/e2e.sh` once per simulator or emulator
 first, so the app is installed with location permission and the simulated
