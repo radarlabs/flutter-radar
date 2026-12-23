@@ -60,6 +60,15 @@ location (installing the app first if needed), then runs `flutter test` with
 Without a publishable key, every test is skipped. Without location permission,
 only the tests that need device location are skipped.
 
+### Running from VS Code
+
+With the repo root open in VS Code, the Run and Debug links above each test in
+`radar_e2e_test.dart` work too. `.vscode/launch.json` adds
+`--dart-define-from-file=example/.env.e2e` and `--no-uninstall` to tests under
+`example/integration_test`. Run `scripts/e2e.sh` once per simulator or emulator
+first, so the app is installed with location permission and the simulated
+location is set. Then pick the same device in VS Code's status bar.
+
 Each run uses a new user ID, `flutter-e2e-<platform>-<epoch ms>`, printed at the
 start of the run. Search for it in the dashboard to see the run's tracks, trips
 and conversions.
