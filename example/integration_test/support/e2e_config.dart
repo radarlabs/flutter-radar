@@ -7,6 +7,9 @@ class E2EConfig {
   static const verifiedEnabled = bool.fromEnvironment('RADAR_E2E_VERIFIED');
   static const _geofenceTag = String.fromEnvironment('RADAR_E2E_GEOFENCE_TAG');
 
+  /// Whether [publishableKey] is a live key rather than a test key.
+  static bool get usesLiveKey => publishableKey.startsWith('prj_live_');
+
   /// The tag of the geofences the geofence tests use.
   static String get geofenceTag =>
       _geofenceTag.isEmpty ? 'e2e-test' : _geofenceTag;

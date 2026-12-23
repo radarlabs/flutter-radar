@@ -25,23 +25,43 @@ covered.
 
 ### Setup
 
-1. Copy `.env.e2e.example` to `.env.e2e` (gitignored) and set
-   `RADAR_PUBLISHABLE_KEY`. A test key for a fairly standard project is
-   enough. To test against staging or a local server, set `RADAR_HOST` and
+1. Create a Radar project to test against, or pick an existing one, and set it
+   up as described in [Project setup](#project-setup).
+2. Copy `.env.e2e.example` to `.env.e2e` (gitignored) and set
+   `RADAR_PUBLISHABLE_KEY` to the project's publishable key. A test key is
+   recommended. To test against staging or a local server, set `RADAR_HOST` and
    `RADAR_VERIFIED_HOST` too.
-2. To run the `trackVerified` tests, set `RADAR_E2E_VERIFIED=true`. The
-   project needs verified tracking enabled, and the hosts must be production:
-   the bundled fraud SDK can't yet override its payload encryption key for
-   other servers.
-3. To run the geofence tests, create two circle geofences tagged `e2e-test`,
-   with distinct `externalId`s, whose centers are within 10 km of the test
-   location (40.7342, -73.9911). Keep them a few hundred meters from that
-   location and from each other, so the tests can track outside and inside
-   each one. To use a different tag, set `RADAR_E2E_GEOFENCE_TAG`. Without the
-   geofences, these tests are skipped. The multi-leg trip test also needs
-   multi-destination trips enabled for the project; without that, the API
-   ignores the legs and the test is skipped.
+3. To run the verified tracking tests, set `RADAR_E2E_VERIFIED=true`. The hosts
+   must be production: the bundled fraud SDK can't yet override its payload
+   encryption key for other servers.
 4. Boot an iOS simulator or Android emulator.
+
+#### Project setup
+
+Most tests pass on any project. These need a project setting, a plan or a
+fixture. If you can't change a setting or plan yourself, ask Radar to.
+
+| Requirement | Needed by | Without it |
+| -- | -- | -- |
+| `useLocationMetadata` setting | `motion activity` tests | They **fail**: the server leaves `activityType` out of the response |
+| `fraud` setting | `verified tracking` tests | Leave `RADAR_E2E_VERIFIED=false` to skip them; with it `true`, they fail |
+| `enableRevealRiskEndpoint` setting, along with `fraud` | `revealRisk` test | Skipped |
+| `enableMultipleDestinationTrips` setting, and the geofences below | Multi-leg trip tests | Skipped |
+| Enterprise plan or trial | `address validation` tests | Skipped |
+| No remote tracking options | `startTracking` test `with every option changed` | Skipped: remote options replace the ones the test sets |
+| Two geofences (see below) | Geofence event, geofence filter and trip destination tests | Skipped |
+
+A changed setting can take a few minutes to reach the API.
+
+For the geofences, create two circle geofences:
+
+- tagged `e2e-test`, or another tag set in `RADAR_E2E_GEOFENCE_TAG`
+- with distinct `externalId`s
+- with centers within 10 km of the test location (40.7342, -73.9911), but at
+  least a few hundred meters from it and from each other, so the tests can
+  track outside and inside each one
+
+When a new test depends on a project setting, add it to the table.
 
 ### Running
 
@@ -62,8 +82,10 @@ only the tests that need device location are skipped.
 
 ### Running from VS Code
 
-With the repo root open in VS Code, the Run and Debug links above each test in
-`radar_e2e_test.dart` work too. `.vscode/launch.json` adds
+With the repo root open in VS Code, the Run and Debug links in
+`radar_e2e_test.dart` run the whole suite. The tests themselves are in
+`integration_test/groups`, whose files can't run on their own; to run some of
+them, use `scripts/e2e.sh` with `--plain-name`. `.vscode/launch.json` adds
 `--dart-define-from-file=example/.env.e2e` and `--no-uninstall` to tests under
 `example/integration_test`. Run `scripts/e2e.sh` once per simulator or emulator
 first, so the app is installed with location permission and the simulated
@@ -74,8 +96,8 @@ start of the run. Search for it in the dashboard to see the run's tracks, trips
 and conversions.
 
 On a simulator or emulator, `trackVerified` returns a token, but `passed` is
-usually `false` because attestation fails there. The tests check only that the
-field is present.
+usually `false` because attestation fails there. The tests accept either value,
+and check that a token that didn't pass has `failureReasons`.
 
 The suite sets the API host with `setRadarHosts` from `lib/environment.dart`,
 the same code the app's Settings page uses. It writes the storage keys the
