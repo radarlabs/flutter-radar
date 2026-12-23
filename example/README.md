@@ -34,9 +34,11 @@ covered.
 3. To run the verified tracking tests, set `RADAR_E2E_VERIFIED=true`. The hosts
    must be production: the bundled fraud SDK can't yet override its payload
    encryption key for other servers.
-4. For iOS, use Flutter 3.50 or later, or clone the repo into a folder named
-   `flutter_radar`. Older versions name the plugin's Swift package after the
-   folder, and the build fails.
+4. To build the example app for iOS, use Flutter 3.50 or later. With an older
+   version, the checkout folder must be named `flutter_radar`
+   (`git clone <url> flutter_radar`), or the build fails with a Swift package
+   error. This only affects the example app in this repo, not apps that install
+   the plugin from pub.dev.
 5. Boot an iOS simulator or Android emulator.
 
 #### Project setup
