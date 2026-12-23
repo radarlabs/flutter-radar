@@ -41,8 +41,8 @@ covered.
 
 #### Project setup
 
-Most tests pass on any project. These need a project setting, a plan or a
-fixture.
+Most tests pass on any project. The tests in this table need specific project
+settings, a plan or geofences:
 
 | Requirement | Needed by | Without it |
 | -- | -- | -- |
